@@ -64,12 +64,16 @@ libdbpcore_la_LIBADD = \
 
 check_PROGRAMS = \
 	test_functions \
+	test_tag_map \
 	test_tag_regexp \
 	test_parser \
 	test_interpreter
 
 test_functions_SOURCES = test_functions.cpp
 test_functions_LDADD = libdbpcore.la
+
+test_tag_map_SOURCES = test_tag_map.cpp
+test_tag_map_LDADD = libdbpcore.la
 
 test_tag_regexp_SOURCES = test_tag_regexp.cpp
 test_tag_regexp_LDADD =  libdbpcore.la
@@ -82,6 +86,7 @@ test_interpreter_LDADD = libdbpcore.la
 
 TESTS = \
 	test_functions \
+	test_tag_map \
 	test_tag_regexp \
 	test_parser \
 	test_interpreter

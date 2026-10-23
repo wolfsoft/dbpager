@@ -165,6 +165,32 @@ void tag_map_values::execute(context &ctx, std::ostream &out, const tag *caller)
 	}
 }
 
+namespace {
+
+void unfold_json(const Json::Value &value, const string &key,
+  tag_map_from_json::string_map &data, Json::FastWriter &writer) {
+	if (value.type() == Json::nullValue) {
+		data.insert({key, string()});
+	} else if (value.isConvertibleTo(Json::ValueType::stringValue)) {
+		data.insert({key, value.asString()});
+	} else {
+		data.insert({key, writer.write(value)});
+	}
+
+	if (value.isObject()) {
+		const Json::Value::Members members = value.getMemberNames();
+		for (const auto &member : members) {
+			unfold_json(value[member], key + "_" + member, data, writer);
+		}
+	} else if (value.isArray()) {
+		for (Json::ArrayIndex index = 0; index < value.size(); ++index) {
+			unfold_json(value[index], key + "_" + std::to_string(index), data, writer);
+		}
+	}
+}
+
+}
+
 void tag_map_from_json::execute(context &ctx, std::ostream &out, const tag *caller) const {
 	const string name = get_parameter(ctx, "name");
 
@@ -193,17 +219,10 @@ void tag_map_from_json::execute(context &ctx, std::ostream &out, const tag *call
 	}
 
 	if (root.isObject()) {
-		data->clear();
 		// parse json object members
 		Json::Value::Members members = root.getMemberNames();
 		for (Json::Value::Members::const_iterator i = members.begin(); i != members.end(); ++i) {
-			if (root[*i].type() == Json::nullValue) {
-				data->insert({*i, std::string()});
-			} else if (root[*i].isConvertibleTo(Json::ValueType::stringValue)) {
-				data->insert({*i, root[*i].asString()});
-			} else {
-				data->insert({*i, writer.write(root[*i])});
-			}
+			unfold_json(root[*i], *i, *data, writer);
 		}
 	}
 }

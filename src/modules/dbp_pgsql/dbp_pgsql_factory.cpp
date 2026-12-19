@@ -42,7 +42,7 @@ void init(app_config *config) {
 	if (config) {
 		int cnt = config->value("modules.pgsql", "pool_connections", 0);
 		if (cnt) {
-			p.reset(auto_ptr<pool_size_policy>(new pool_size_limited_policy(cnt)));
+			p.reset(unique_ptr<pool_size_policy>(new pool_size_limited_policy(cnt)));
 		}
 	}
 };

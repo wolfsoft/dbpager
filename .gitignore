@@ -35,3 +35,6 @@
 site/
 __pycache__/
 *.pyc
+
+# Intermediate Russian docs kept as the RU->EN translation source.
+.ru-docs/

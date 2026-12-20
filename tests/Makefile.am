@@ -11,7 +11,7 @@ libdbpcore_la_CPPFLAGS = \
 	@libdclbase_CFLAGS@ \
 	@libdclnet_CFLAGS@ \
 	@libxml2_CFLAGS@ \
-	@libpcrecpp_CFLAGS@ \
+	@libpcre2_8_CFLAGS@ \
 	@libcurl_CFLAGS@ \
 	@jsoncpp_CFLAGS@
 
@@ -57,7 +57,7 @@ libdbpcore_la_LIBADD = \
 	@libdclbase_LIBS@ \
 	@libdclnet_LIBS@ \
 	@libxml2_LIBS@ \
-	@libpcrecpp_LIBS@ \
+	@libpcre2_8_LIBS@ \
 	@libcurl_LIBS@ \
 	@jsoncpp_LIBS@ \
 	-lcrypt

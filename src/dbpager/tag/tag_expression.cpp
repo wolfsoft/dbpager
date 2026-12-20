@@ -466,7 +466,7 @@ string tag_expression::evaluator::execute_function(context &ctx, string &name,
   string &params) const {
 	// try to create a function with a factory
 	tag_factory &_factory = tag_factory::instance();
-	tag *rslt = NULL;
+	tag *rslt = nullptr;
 	if (!name.empty() && name[0] != '@') {
 		// if the function isn't starts with @ symbol - its internal
 		rslt = _factory.create(dbpager_uri, "", "@" + name);
@@ -488,7 +488,7 @@ string tag_expression::evaluator::execute_function(context &ctx, string &name,
 		}
 		// execute custom tag
 		ostringstream s(ostringstream::out | ostringstream::binary);
-		rslt->execute(ctx, s, NULL);
+		rslt->execute(ctx, s, nullptr);
 		// clean up
 		delete rslt;
 		// return tag output

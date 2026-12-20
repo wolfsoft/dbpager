@@ -38,7 +38,7 @@ using namespace dbp;
 
 class dbpager_module {
 public:
-	dbpager_module(): dbpager(NULL) {
+	dbpager_module(): dbpager(nullptr) {
 		dbpager = new interpreter(filefs().get_system_config_dir() + config_file, app.get_logger());
 		app.on_handle_request(create_delegate(this,
 		  &dbpager_module::on_handle_request));

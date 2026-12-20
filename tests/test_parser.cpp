@@ -52,7 +52,7 @@ public:
 			u.scheme = "file";
 			dbpx_parser p(u);
 			tag* app = p.parse();
-			assert(app != NULL);
+			assert(app != nullptr);
 			delete app;
 			++it;
 		}

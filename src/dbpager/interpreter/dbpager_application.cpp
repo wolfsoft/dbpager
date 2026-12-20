@@ -42,7 +42,7 @@ void dbpager_application::execute(dbpager::environment &env, std::ostream &out) 
 	local_context local(env.get_context());
 	local.set_services_provider(_services);
 	// if parsed ok, execute it
-	t->execute(local, out, NULL);
+	t->execute(local, out, nullptr);
 }
 
 } // namespace

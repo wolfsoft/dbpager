@@ -42,7 +42,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "script") == 0)
 		return new tag_javascript();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

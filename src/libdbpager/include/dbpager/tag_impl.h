@@ -45,7 +45,7 @@ public:
 
 	//! Constructor
 	tag_impl(const std::string &tag_name = ""): name(tag_name), depth(0),
-	  parent(NULL) { };
+	  parent(nullptr) { };
 	//! Destructor
 	virtual ~tag_impl();
 	virtual void set_parent(const tag *tag_parent) {

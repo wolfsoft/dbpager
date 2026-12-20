@@ -64,7 +64,7 @@ void tag_http::execute(context &ctx, std::ostream &out, const tag *caller) const
 		transform(method.begin(), method.end(), method.begin(), ::toupper);
 	}
 
-	struct curl_slist *list = NULL;
+	struct curl_slist *list = nullptr;
 	CURLcode res;
 
 	ostringstream content(ostringstream::out | ostringstream::binary);

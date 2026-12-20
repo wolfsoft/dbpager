@@ -41,9 +41,9 @@ void tag_transform::execute(context &ctx, std::ostream &out,
   const tag *caller) const {
 	// initialize stylesheet file
 	string href = get_parameter(ctx, "href");
-	xsltStylesheetPtr cur = NULL;
-	xmlDocPtr doc = NULL, res = NULL;
-	xmlChar *buf = NULL;
+	xsltStylesheetPtr cur = nullptr;
+	xmlDocPtr doc = nullptr, res = nullptr;
+	xmlChar *buf = nullptr;
 	cur = xsltParseStylesheetFile((const xmlChar*)href.c_str());
 	if (!cur) {
 		throw tag_transform_exception(

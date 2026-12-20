@@ -62,7 +62,7 @@ private:
 		text->set_text(json);
 		from_json.add_child(text);
 		ostringstream out;
-		from_json.execute(ctx, out, NULL);
+		from_json.execute(ctx, out, nullptr);
 		return data == expected && out.str().empty();
 	}
 	application &app;

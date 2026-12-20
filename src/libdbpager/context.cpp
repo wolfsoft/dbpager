@@ -114,7 +114,7 @@ void context::push(const tag *t) {
 
 const tag* context::pop() {
 	if (exec.empty())
-		return NULL;
+		return nullptr;
 	const tag* rslt = exec.back();
 	exec.pop_back();
 	return rslt;

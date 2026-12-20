@@ -33,11 +33,11 @@ using namespace dbp;
 
 void tag_usr::link() {
 	// search for defined custom tag
-	tag *p = parent, *c = NULL;
+	tag *p = parent, *c = nullptr;
 	while (p && !(c = p->get_child("@" + name))) {
 		p = p->get_parent();
 	}
-	user_tag = c ? c : NULL;
+	user_tag = c ? c : nullptr;
 }
 
 void tag_usr::execute(context &ctx, std::ostream &out, const tag *caller) const {

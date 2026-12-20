@@ -80,7 +80,7 @@ disposable* create_object(const char *object_name) {
 		session_factory->set_ttl(ttl);
 		return session_factory;
 	} else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

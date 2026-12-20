@@ -66,7 +66,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "query") == 0)
 		return new tag_query();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

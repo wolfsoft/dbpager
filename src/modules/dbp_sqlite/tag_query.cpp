@@ -48,8 +48,8 @@ void tag_query::execute(context &ctx, std::ostream &out,
 
 	// intitialize the query
 	const string &statement = get_parameter(ctx, "statement");
-	sqlite3_stmt *stmt = NULL;
-	const char *tail = NULL;
+	sqlite3_stmt *stmt = nullptr;
+	const char *tail = nullptr;
 	if (int code = sqlite3_prepare_v2(conn, statement.c_str(), statement.length(), &stmt, &tail) != SQLITE_OK) {
 		throw tag_query_exception(sqlite3_errstr(code));
 	}
@@ -62,7 +62,7 @@ void tag_query::execute(context &ctx, std::ostream &out,
 		int c = sqlite3_bind_parameter_count(stmt);
 		for (int i = 1; i <= c; i++) {
 			const char *n = sqlite3_bind_parameter_name(stmt, i);
-			if (n == NULL) {
+			if (n == nullptr) {
 				// initialize unnamed parameter
 				if (j != params.end()) {
 					const string &v = *j;
@@ -119,10 +119,10 @@ void tag_query::execute(context &ctx, std::ostream &out,
 						int c = sqlite3_column_count(stmt);
 						for (int i = 0; i < c; i++) {
 							const char *n = sqlite3_column_name(stmt, i);
-							if (n == NULL)
+							if (n == nullptr)
 								throw tag_query_exception(_("Can't allocate memory to fetch query results"));
 							const char *v = (const char*)sqlite3_column_text(stmt, i);
-							if (v == NULL)
+							if (v == nullptr)
 								ctx.add_value(n, string());
 							else
 								ctx.add_value(n, v);

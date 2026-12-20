@@ -270,7 +270,7 @@ std::string http_environment::get_path() {
 	  req.get_content_type() == "text/xml") {
 		xmlDoc *doc = xmlParseMemory(req.get_content(),
 		  req.get_content_size());
-		xmlNode *root = NULL;
+		xmlNode *root = nullptr;
 		try {
 			root = xmlDocGetRootElement(doc);
 			if (!root)

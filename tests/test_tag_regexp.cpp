@@ -43,7 +43,7 @@ public:
 			t.add_parameter("value", value);
 			// execute
 			ostringstream s;
-			t.execute(ctx, s, NULL);
+			t.execute(ctx, s, nullptr);
 			if (s.str() == string("isisis"))
 				tests--;
 			else
@@ -69,7 +69,7 @@ public:
 			t.add_parameter("value", value);
 			// execute
 			ostringstream s;
-			t.execute(ctx, s, NULL);
+			t.execute(ctx, s, nullptr);
 			if (s.str() == string("email@dbpager.com"))
 				tests--;
 			else
@@ -100,7 +100,7 @@ public:
 			t.add_parameter("with", wth);
 			// execute
 			ostringstream s;
-			t.execute(ctx, s, NULL);
+			t.execute(ctx, s, nullptr);
 			if (s.str() == string("Th-- -- a k--s"))
 				tests--;
 			else

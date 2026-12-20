@@ -62,7 +62,7 @@ void tag_pub::execute(context &ctx, std::ostream &out,
 		throw tag_pub_exception(_("MQTT connection is not established yet"));
 	MQTT_NS::mosquittopp *conn = (MQTT_NS::mosquittopp*)from_string<void*>(m_ptr);
 
-	if (conn->publish(NULL, topic.c_str(), payload.length(), (const uint8_t*)payload.c_str(), from_string<int>(qos), from_string<bool>(retain)) != MOSQ_ERR_SUCCESS)
+	if (conn->publish(nullptr, topic.c_str(), payload.length(), (const uint8_t*)payload.c_str(), from_string<int>(qos), from_string<bool>(retain)) != MOSQ_ERR_SUCCESS)
 		throw tag_pub_exception(_("MQTT message publish failed"));
 }
 

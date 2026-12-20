@@ -75,7 +75,7 @@ void interpreter::load() {
 		// initialize logger service
 		if (loaded_logger) {
 			delete loaded_logger;
-			loaded_logger = NULL;
+			loaded_logger = nullptr;
 		}
 
 		const string &log_type = options->value("services", "log", string("internal"));
@@ -84,7 +84,7 @@ void interpreter::load() {
 			if (!module.empty()) {
 				if (logger_plugin) {
 					delete logger_plugin;
-					logger_plugin = NULL;
+					logger_plugin = nullptr;
 				}
 				logger_plugin = new plugin();
 				logger_plugin->load(module);
@@ -96,7 +96,7 @@ void interpreter::load() {
 		// initialize session service
 		if (session) {
 			delete session;
-			session = NULL;
+			session = nullptr;
 		}
 
 		const string &session_type = options->value("services", "session", string("internal"));
@@ -106,7 +106,7 @@ void interpreter::load() {
 			if (!module.empty()) {
 				if (session_plugin) {
 					delete session_plugin;
-					session_plugin = NULL;
+					session_plugin = nullptr;
 				}
 				session_plugin = new plugin();
 				session_plugin->load(module);

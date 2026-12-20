@@ -51,7 +51,7 @@ disposable* create_object(const char *object_name) {
 		msc->set_ttl(ttl);
 		return msc;
 	} else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

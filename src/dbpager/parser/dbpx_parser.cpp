@@ -56,7 +56,7 @@ void dbpx_parser::error_callback(void *arg, const char *msg,
 
 tag* dbpx_parser::parse() const {
 	// parse the file
-	xmlTextReaderPtr reader = xmlReaderForFile(_url.str().c_str(), NULL,
+	xmlTextReaderPtr reader = xmlReaderForFile(_url.str().c_str(), nullptr,
 	  XML_PARSE_NOENT | XML_PARSE_DTDLOAD | XML_PARSE_DTDATTR);
 	// if can't - raise an exception
 	if (!reader) {
@@ -69,7 +69,7 @@ tag* dbpx_parser::parse() const {
 		xmlTextReaderSetErrorHandler(reader, error_callback, (void*)this);
 		// read one more tag
 		int ret = xmlTextReaderRead(reader);
-		tag *node = NULL, *root_node = NULL, *current_node = NULL;
+		tag *node = nullptr, *root_node = nullptr, *current_node = nullptr;
 		while (ret == 1) {
 			// if a root node detected, save a pointer for future
 			if (!root_node) {
@@ -153,7 +153,7 @@ tag* dbpx_parser::process_node(const url &current_url, xmlTextReaderPtr reader,
 					// create tag with tag factory
 					rslt = _factory.create(namespace_uri, namespace_prefix, object);
 				} else if (namespace_uri == its_uri) {
-					return NULL;
+					return nullptr;
 				} else {
 					// html tags processing
 					rslt = new tag_unknown(to_string<const char*>((const char*)xmlTextReaderConstName(reader)));
@@ -171,7 +171,7 @@ tag* dbpx_parser::process_node(const url &current_url, xmlTextReaderPtr reader,
 				string path, file;
 				tokenize()(current_url.path, path, file, "/");
 				// extract URL from a context
-				context ctx(NULL);
+				context ctx(nullptr);
 				const string &href = rslt->get_parameter(ctx, "href");
 				if (href.empty())
 					throw parser_exception(0,

@@ -55,7 +55,7 @@ bdb_environment& bdb_environments::environment(const string &href) {
 
 // environment
 
-bdb_environment::bdb_environment(const std::string &path): env(NULL) {
+bdb_environment::bdb_environment(const std::string &path): env(nullptr) {
 	env = new DbEnv(0);
 	try {
 		env->open(path.c_str(), DB_CREATE | DB_INIT_MPOOL |
@@ -78,7 +78,7 @@ unique_ptr<bdb_database> bdb_environment::database(std::string &href) const {
 // database file
 
 bdb_database::bdb_database(DbEnv *environment, std::string &filename):
-  db(NULL), fname(filename), _is_opened(false), _was_write(false) {
+  db(nullptr), fname(filename), _is_opened(false), _was_write(false) {
 	db = new Db(environment, 0);
 }
 
@@ -94,7 +94,7 @@ bool bdb_database::is_opened() const {
 
 void bdb_database::open() {
 	try {
-		db->open(NULL, fname.c_str(), NULL, DB_BTREE, DB_CREATE, 0);
+		db->open(nullptr, fname.c_str(), nullptr, DB_BTREE, DB_CREATE, 0);
 		_is_opened = true;
 	} catch(DbException &e) {
 		throw tag_storage_exception((format(_("storage can't be opened ({0})"))
@@ -119,9 +119,9 @@ std::string bdb_database::get(const std::string &key) {
 		throw tag_storage_exception(_("storage is not opened"));
 	Dbt k((void*)(key.c_str()), key.length());
 	k.set_flags(DB_DBT_USERMEM);
-	Dbt d(NULL, 0);
+	Dbt d(nullptr, 0);
 	d.set_flags(DB_DBT_MALLOC);
-	if (db->get(NULL, &k, &d, 0) == 0) {
+	if (db->get(nullptr, &k, &d, 0) == 0) {
 		string rslt;
 		rslt.append((const char*)d.get_data(), d.get_size());
 		free(d.get_data());
@@ -138,7 +138,7 @@ void bdb_database::set(const std::string &key, const std::string &value) {
 	k.set_flags(DB_DBT_USERMEM);
 	Dbt d((void*)(value.c_str()), value.length());
 	d.set_flags(DB_DBT_USERMEM);
-	if (db->put(NULL, &k, &d, 0) != 0)
+	if (db->put(nullptr, &k, &d, 0) != 0)
 		throw tag_storage_exception((format(_("can't add data to the "
 		  "storage ({0})")) % key).str());
 	_was_write = true;
@@ -149,7 +149,7 @@ void bdb_database::del(const std::string &key) {
 		throw tag_storage_exception(_("storage is not opened"));
 	Dbt k((void*)(key.c_str()), key.length());
 	k.set_flags(DB_DBT_USERMEM);
-	if (db->del(NULL, &k, 0) != 0)
+	if (db->del(nullptr, &k, 0) != 0)
 		throw tag_storage_exception((format(_("can't delete data "
 		  "from the storage ({0})")) % key).str());
 	_was_write = true;

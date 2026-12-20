@@ -41,9 +41,9 @@ void tag_transform_json::execute(context &ctx, std::ostream &out,
   const tag *caller) const {
 	// initialize stylesheet file
 	string href = get_parameter(ctx, "href");
-	xsltStylesheetPtr cur = NULL;
-	xmlDocPtr doc = NULL, res = NULL;
-	xmlChar *buf = NULL;
+	xsltStylesheetPtr cur = nullptr;
+	xmlDocPtr doc = nullptr, res = nullptr;
+	xmlChar *buf = nullptr;
 	cur = xsltParseStylesheetFile((const xmlChar*)href.c_str());
 	if (!cur) {
 		throw tag_transform_json_exception(
@@ -59,7 +59,7 @@ void tag_transform_json::execute(context &ctx, std::ostream &out,
 	reader.parse(s, root);
 
 	doc = xmlNewDoc(BAD_CAST "1.0");
-	xmlNodePtr n = xmlNewNode(NULL, BAD_CAST "root");
+	xmlNodePtr n = xmlNewNode(nullptr, BAD_CAST "root");
 	write_value(n, root);
 	xmlDocSetRootElement(doc, n);
 
@@ -136,7 +136,7 @@ void tag_transform_json::write_value(xmlNodePtr n, Json::Value &value) const {
 		case arrayValue: {
 			ArrayIndex size = value.size();
 			for (ArrayIndex index = 0; index < size; ++index) {
-				xmlNodePtr c = xmlNewChild(n, NULL, BAD_CAST "element", NULL);
+				xmlNodePtr c = xmlNewChild(n, nullptr, BAD_CAST "element", nullptr);
 				write_value(c, value[index]);
 			}
 			break;
@@ -144,7 +144,7 @@ void tag_transform_json::write_value(xmlNodePtr n, Json::Value &value) const {
 		case objectValue: {
 			Value::Members members(value.getMemberNames());
 			for (auto it = members.begin(); it != members.end(); ++it) {
-				xmlNodePtr c = xmlNewChild(n, NULL, (const xmlChar*)it->c_str(), NULL);
+				xmlNodePtr c = xmlNewChild(n, nullptr, (const xmlChar*)it->c_str(), nullptr);
 				write_value(c, value[*it]);
 			}
 			break;

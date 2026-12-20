@@ -23,7 +23,7 @@ using namespace dbpager;
 
 class job {
 public:
-	job(): app(application::instance()), counter(0), dbpager(NULL) {
+	job(): app(application::instance()), counter(0), dbpager(nullptr) {
 		dbpager = new interpreter((string(TEST_FILE_PATH) + string("/test_config.conf")), app.get_logger());
 		app.on_execute(create_delegate(this, &job::on_execute));
 	};

@@ -36,7 +36,7 @@ class tag: public dbp::disposable {
 public:
 	//! Custom data
 	void* data;
-	tag(): data(NULL) { };
+	tag(): data(nullptr) { };
 	//! Visitor callback function
 	typedef dbp::delegate1<tag*, void> visitor_handler;
 	//! Destructor
@@ -55,7 +55,7 @@ public:
 	virtual std::string& get_name() const = 0;
 	//! Adds given node as a child
 	virtual void add_child(tag *node) = 0;
-	//! Returns a first child by name or NULL if not found
+	//! Returns a first child by name or nullptr if not found
 	virtual tag* get_child(const std::string &name) const = 0;
 	//! Appends all own childs to the given node and removes it from own list
 	virtual void move_childs_to(tag *dest) = 0;

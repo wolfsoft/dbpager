@@ -34,8 +34,8 @@ using namespace dbp;
 
 class memcached_connection {
 public:
-	memcached_connection(): mc(NULL), configured(false) {
-		mc = memcached_create(NULL);
+	memcached_connection(): mc(nullptr), configured(false) {
+		mc = memcached_create(nullptr);
 	}
 
 	virtual ~memcached_connection() {
@@ -53,7 +53,7 @@ public:
 
 	void reset() {
 		if (mc) memcached_free(mc);
-		mc = NULL;
+		mc = nullptr;
 		configured = false;
 	}
 

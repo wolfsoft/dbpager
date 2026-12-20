@@ -31,7 +31,7 @@ namespace dbpager {
 
 class tag_usr: public tag_impl {
 public:
-	tag_usr(const std::string &tag_name = ""): tag_impl(tag_name), user_tag(NULL) { };
+	tag_usr(const std::string &tag_name = ""): tag_impl(tag_name), user_tag(nullptr) { };
 	virtual void execute(context &ctx, std::ostream &out, const tag *caller) const;
 	void execute_direct(context &ctx, std::ostream &out,
 	  const tag *caller) const;

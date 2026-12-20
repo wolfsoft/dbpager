@@ -1,0 +1,6 @@
+/* Small Material theme customizations for dbPager docs. */
+
+/* Make the site a touch narrower for readability of prose. */
+.md-grid {
+  max-width: 900px;
+}

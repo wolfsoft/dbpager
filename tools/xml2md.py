@@ -100,9 +100,16 @@ def inline_text(elem):
         elif tag == "cmd":
             out.append("`" + decode_entities(text_content).strip() + "`")
         elif tag == "param":
-            # <param> may contain <value>/<name> children; render inner inline
+            # <param> may contain <value>/<name> children that already render
+            # as inline code. Wrapping the whole param in backticks then nests
+            # code spans and breaks Markdown. Only add outer backticks when the
+            # param content is plain text (no inline-code children).
+            has_code_child = any(c.tag in ("value", "name", "code", "term") for c in child)
             inner = inline_text(child).strip()
-            out.append("`" + inner + "`")
+            if has_code_child:
+                out.append(inner)
+            else:
+                out.append("`" + inner + "`")
         elif tag == "code":
             out.append("`" + decode_entities(text_content).strip() + "`")
         elif tag == "link":
@@ -144,10 +151,20 @@ def inline_text(elem):
 
 
 def block_paragraph(elem):
-    """Render a <p> (or generic block) as a Markdown paragraph."""
+    """Render a <p> (or generic block) as a Markdown paragraph.
+
+    Footnote-style paragraphs that begin with "*" or "**" (used in the source
+    as manual footnote markers) are escaped so Markdown does not reinterpret
+    the leading marker as a list bullet or bold delimiter.
+    """
     text = inline_text(elem).strip()
     # collapse internal newlines/whitespace runs
     text = re.sub(r"\s+", " ", text)
+    # escape leading footnote markers: "* ..." / "** ..."
+    m = re.match(r"^(\*+)(\s+)(.*)$", text, flags=re.DOTALL)
+    if m:
+        stars, sp, rest = m.group(1), m.group(2), m.group(3)
+        text = stars.replace("*", "\\*") + sp + rest
     return text
 
 
@@ -228,18 +245,92 @@ def render_table(elem):
 
 
 def render_list(elem):
-    """Render a <list> as a Markdown bullet list."""
+    """Render a <list> as a Markdown bullet list.
+
+    Item text is whitespace-normalized (source <item> content is often
+    hard-wrapped across lines with leading tabs); a Markdown list item must
+    be a single logical line to render correctly.
+    """
     items = []
     for child in elem:
         if child.tag == "item":
-            items.append("- " + inline_text(child).strip())
+            text = re.sub(r"\s+", " ", inline_text(child).strip())
+            items.append("- " + text)
     return "\n".join(items)
 
 
+def render_glossary(elem):
+    """Render a <glossary> of <item name="Term">definition</item> entries.
+
+    Produces a Markdown definition list: each term as a bold line followed by
+    its (whitespace-normalized) definition. Source <item> text is often
+    hard-wrapped with leading tabs, which must be collapsed.
+    """
+    lines = []
+    for child in elem:
+        if child.tag != "item":
+            continue
+        term = child.get("name", "").strip()
+        definition = re.sub(r"\s+", " ", decode_text_content(child).strip())
+        if term:
+            if lines:
+                lines.append("")
+            lines.append(f"**{term}**")
+            lines.append("")
+            if definition:
+                lines.append(definition)
+    return "\n".join(lines)
+
+
+def render_index(elem):
+    """Render an <index> of <link> entries as a bulleted list.
+
+    The legacy index groups links with blank lines; we preserve the grouping
+    by emitting a blank line between link runs. Each link is rendered with the
+    normal inline link handling so cross-page PAGE: markers still resolve.
+    """
+    lines = []
+    for child in elem:
+        if child.tag != "link":
+            # a non-link child (e.g. stray text/whitespace) acts as a separator
+            continue
+        # build a standalone link markdown via inline_text on a wrapper
+        label = inline_text(child).strip()
+        to = child.get("to", "")
+        bookmark = child.get("bookmark", "")
+        if to.startswith("mailto://"):
+            to = "mailto:" + to[len("mailto://"):]
+        elif to.startswith("xmpp://"):
+            to = "xmpp:" + to[len("xmpp://"):]
+        if to.startswith(("http://", "https://", "mailto:", "xmpp:", "ftp://")):
+            md = f"[{label}]({to})"
+        elif to and bookmark:
+            md = f"[{label}](PAGE:{to}#{bookmark})"
+        elif to:
+            md = f"[{label}](PAGE:{to})"
+        elif bookmark:
+            md = f"[{label}](#{bookmark})"
+        else:
+            md = label
+        lines.append("- " + md)
+    return "\n".join(lines)
+
+
 def render_admonition(elem, kind):
-    """Render <note>/<tip>/<caution> as a Material admonition."""
+    """Render <note>/<tip>/<caution> as a Material admonition.
+
+    These elements may carry their content either as direct text
+    (<tip>watch out for ...</tip>) or as child block elements. Both are
+    handled so no content is dropped.
+    """
     title = {"note": "Note", "tip": "Tip", "caution": "Caution"}.get(kind, kind.title())
-    body_lines = render_block_children(elem)
+    body_lines = []
+    # direct text content of the admonition element itself
+    direct = decode_entities(elem.text).strip() if elem.text else ""
+    if direct:
+        body_lines.append(re.sub(r"\s+", " ", direct))
+    # plus any child block elements
+    body_lines.extend(render_block_children(elem))
     lines = [f'!!! {kind} "{title}"']
     for bl in body_lines:
         lines.append("    " + bl if bl.strip() else "")
@@ -264,17 +355,25 @@ def render_example(elem):
             for p in child:
                 if p.tag == "p":
                     body_lines.append(block_paragraph(p))
-        elif child.tag == "input":
-            content = decode_text_content(child).strip("\n")
-            body_lines.append("```")
-            body_lines.extend(content.split("\n"))
-            body_lines.append("```")
-        elif child.tag == "output":
-            content = decode_text_content(child).strip("\n")
-            body_lines.append("Output:")
-            body_lines.append("```")
-            body_lines.extend(content.split("\n"))
-            body_lines.append("```")
+        elif child.tag in ("input", "output"):
+            label = "Input:" if child.tag == "input" else "Output:"
+            body_lines.append(label)
+            # <input>/<output> hold a <p> description and a <code> block.
+            # Render the description as text and only the <code> as a fence,
+            # so the prose isn't swallowed into the code block.
+            for sub in child:
+                if sub.tag == "p":
+                    body_lines.append(block_paragraph(sub))
+                elif sub.tag == "code":
+                    content = render_code_block(sub)
+                    body_lines.extend(content.split("\n"))
+            # if there was no <code> child, fall back to raw text content
+            if not any(sub.tag == "code" for sub in child):
+                content = decode_text_content(child).strip("\n")
+                if content.strip():
+                    body_lines.append("```")
+                    body_lines.extend(content.split("\n"))
+                    body_lines.append("```")
     # indent body under the admonition
     for bl in body_lines:
         lines.append("    " + bl if bl.strip() else "")
@@ -326,6 +425,12 @@ def render_block_children(elem, level=2, skip_title=False):
             out.append("")
         elif tag in ("note", "tip", "caution"):
             out.append(render_admonition(child, tag))
+            out.append("")
+        elif tag == "glossary":
+            out.append(render_glossary(child))
+            out.append("")
+        elif tag == "index":
+            out.append(render_index(child))
             out.append("")
         elif tag == "example":
             out.append(render_example(child))
@@ -379,6 +484,12 @@ def convert_manualpage(tree):
             blocks.append("")
         elif child.tag in ("note", "tip", "caution"):
             blocks.append(render_admonition(child, child.tag))
+            blocks.append("")
+        elif child.tag == "glossary":
+            blocks.append(render_glossary(child))
+            blocks.append("")
+        elif child.tag == "index":
+            blocks.append(render_index(child))
             blocks.append("")
         elif child.tag == "example":
             blocks.append(render_example(child))

@@ -1,23 +1,23 @@
 ---
-title: "Интеграция с web-сервером"
-description: "В этом разделе содержатся сведения о том, как интегрировать dbPager Server в виде модуля расширения в популярные web-серверы, такие как Apache HTTP Server или Microsoft IIS."
+title: "Integrating with a web server"
+description: "This section describes how to integrate dbPager Server, as an extension module, into popular web servers such as Apache HTTP Server or Microsoft IIS."
 ---
 
-> В этом разделе содержатся сведения о том, как интегрировать dbPager Server в виде модуля расширения в популярные web-серверы, такие как Apache HTTP Server или Microsoft IIS.
+> This section describes how to integrate dbPager Server, as an extension module, into popular web servers such as Apache HTTP Server or Microsoft IIS.
 
-## Введение {#overview}
+## Introduction {#overview}
 
-Приложение dbPager Server представлено в нескольких вариантах: в виде консольного приложения, в виде приложения-модуля расширения возможностей web-сервера и в виде самостоятельного сервера приложений.
+The dbPager Server application is available in several forms: as a console application, as a web-server extension module, and as a standalone application server.
 
-Интеграция dbPager Server с web-сервером позволяет сочетать возможности динамической генерации web-содержимого с помощью приложений dbPager со статическим содержимым web-сервера, такими как файлы графики, сценариев на Javascript или таблиц стилей CSS.
+Integrating dbPager Server with a web server makes it possible to combine the dynamic web-content generation capabilities of dbPager applications with the web server's static content, such as graphics files, Javascript scripts, or CSS style sheets.
 
-Для интеграции dbPager Server с web-сервером требуется выбрать модуль расширения, совместимый с используемым вами web-сервером и настроить web-сервер на использование этого модуля. Процедура настройки для наиболее популярных web-серверов представлена ниже.
+To integrate dbPager Server with a web server, you need to choose an extension module compatible with the web server you are using and configure the web server to use that module. The configuration procedure for the most popular web servers is given below.
 
 ## Apache HTTP Server {#apache}
 
-Для интеграции dbPager Server в популярный web-сервер [Apache HTTP Server](http://httpd.apache.org) используется dbPager Server в виде модуля расширения Apache (`mod_dbp`).
+To integrate dbPager Server into the popular [Apache HTTP Server](http://httpd.apache.org) web server, dbPager Server is used as an Apache extension module (`mod_dbp`).
 
-После установки этого модуля в вашу систему, как показано в разделах [Установка на Microsoft Windows](../setup/#setup_windows) или [Установка на GNU/Linux](../setup/#setup_linux), возможно потребуется дополнительно сконфигурировать web-сервер Apache HTTP Server, для чего в файл конфигурации Apache `httpd.conf` необходимо добавить следующие строки:
+After installing this module on your system, as shown in the [Installing on Microsoft Windows](../setup/#setup_windows) or [Installing on GNU/Linux](../setup/#setup_linux) sections, you may additionally need to configure the Apache HTTP Server web server. To do this, add the following lines to the Apache configuration file `httpd.conf`:
 
 ```
 AddType application/x-httpd-dbp .dbp .dbpx
@@ -25,59 +25,59 @@ LoadModule dbpager_module "/usr/lib/apache2/modules/mod_dbp.so"
 AddHandler dbpager_module .dbp .dbpx
 ```
 
-где `/usr/lib/apache2/modules/mod_dbp.so` — путь к файлу модуля. В Windows-системе он может выглядеть как "C:/Program Files/dbPager Server/lib/mod_dbp.dll".
+where `/usr/lib/apache2/modules/mod_dbp.so` is the path to the module file. On a Windows system it might look like "C:/Program Files/dbPager Server/lib/mod_dbp.dll".
 
-В зависимости от вашей сборки Apache HTTP Server, его конфигурационный файл может включать несколько конфигурационных файлов; в таком случае обратитесь к документации по вашей сборке для того, чтобы определить, где именно необходимо определить директивы загрузки модулей расширения. В зависимости от того, в каком месте конфигурации Apache будут определены эти директивы, вы можете разрешить использование приложений dbPager глобально или в отдельно взятом виртуальном сервере; в любом URL или ограничить использование приложений только определенными местами. Обратитесь к [документации](http://httpd.apache.org/docs/) Apache HTTP Server для того, чтобы более полно ознакомиться с процедурой настройки web-сервера Apache и форматом его конфигурационного файла.
+Depending on your Apache HTTP Server build, its configuration may include several configuration files; in that case, consult the documentation for your build to determine exactly where the extension-module loading directives need to be defined. Depending on where in the Apache configuration these directives are defined, you can allow the use of dbPager applications globally or in a single virtual server; in any URL; or restrict the use of applications to specific locations only. Consult the Apache HTTP Server [documentation](http://httpd.apache.org/docs/) to familiarize yourself more fully with the procedure for configuring the Apache web server and the format of its configuration file.
 
-После внесения изменений в конфигурацию web-сервера Apache, не забудьте перезапустить его, чтобы данные изменения вступили в силу.
+After making changes to the Apache web server configuration, remember to restart it so that the changes take effect.
 
 ## Microsoft Internet Information Server (IIS) {#microsoft}
 
-При необходимости интеграции dbPager Server с web-сервером Microsoft (Microsoft IIS) следует использовать dbPager Server в виде модуля ISAPI (`dbp_isapi`).
+If you need to integrate dbPager Server with a Microsoft web server (Microsoft IIS), you should use dbPager Server as an ISAPI module (`dbp_isapi`).
 
-После установки этого модуля в вашу систему, как показано в разделе [Установка на Microsoft Windows](../setup/#setup_windows), возможно потребуется дополнительно сконфигурировать IIS, для чего необходимо проделать следующие операции:
+After installing this module on your system, as shown in the [Installing on Microsoft Windows](../setup/#setup_windows) section, you may additionally need to configure IIS. To do this, perform the following operations:
 
-1. Перейдите в Панель Управления, раздел "Администрирование".
+1. Open the Control Panel, "Administrative Tools" section.
 
 ![setup_cp.png](../assets/setup_cp.png)
 
-2. Запустите Internet Information Services (IIS) Manager и с помощью контекстного меню вызовите команду "Свойства" для web-сервера (Web Sites) или для конкретного web-сайта (если dbPager Server необходимо интегрировать только с определенным сайтом).
+2. Launch Internet Information Services (IIS) Manager and, using the context menu, invoke the "Properties" command for the web server (Web Sites) or for a specific web site (if dbPager Server needs to be integrated with only a particular site).
 
 ![setup_iis_mgr.png](../assets/setup_iis_mgr.png)
 
-3. В открывшемся диалоговом окне перейдите на вкладку "Home Directory" и нажмите кнопку "Configuration" для изменения конфигурации приложения. Если кнопка "Configuration" недоступна, сначала создайте приложение для web-сайта с помощью кнопки "Create".
+3. In the dialog box that opens, go to the "Home Directory" tab and click the "Configuration" button to change the application configuration. If the "Configuration" button is unavailable, first create an application for the web site using the "Create" button.
 
 ![setup_iis_dlg1.png](../assets/setup_iis_dlg1.png)
 
-4. В открывшемся диалоге конфигурации приложения нажмите кнопку "Add" для добавления нового обработчика расширения файла.
+4. In the application configuration dialog that opens, click the "Add" button to add a new file-extension handler.
 
 ![setup_iis_dlg2.png](../assets/setup_iis_dlg2.png)
 
-5. В диалоговом окне добавления обработчика укажите имя файла ISAPI расширения dbPager Server (dbp_isapi.dll) и ассоциируемый с ним тип файлов (.dbp). Повторите операции 4-5 для ассоциации еще одного типа файла (.dbpx).
+5. In the handler-addition dialog box, specify the name of the dbPager Server ISAPI extension file (dbp_isapi.dll) and the file type to associate with it (.dbp). Repeat operations 4-5 to associate another file type (.dbpx).
 
 ![setup_iis_dlg3.png](../assets/setup_iis_dlg3.png)
 
-6. Подтвердите сохранение изменений и закройте диалоговое окно нажатием на кнопку "ОК". Перейдите в раздел "Web Service Extensions" окна Internet Information Services (IIS) Manager и убедитесь, что расширение web-сервера "dbPager Server" не запрещено ("Allowed"), либо разрешены все ISAPI расширения ("All unknown ISAPI extensions" - "Allowed").
+6. Confirm saving the changes and close the dialog box by clicking "OK". Go to the "Web Service Extensions" section of the Internet Information Services (IIS) Manager window and make sure that the "dbPager Server" web-server extension is not denied ("Allowed"), or that all ISAPI extensions are allowed ("All unknown ISAPI extensions" - "Allowed").
 
 ![setup_iis_mgr2.png](../assets/setup_iis_mgr2.png)
 
-7. С помощью контекстного меню выполните команду "Свойства" для локального компьютера. В открывшемся диалоговом окне нажмите кнопку "MIME Types..." для просмотра перечня зарегистрированных в IIS типов файлов.
+7. Using the context menu, run the "Properties" command for the local computer. In the dialog box that opens, click the "MIME Types..." button to view the list of file types registered in IIS.
 
 ![setup_iis_mgr3.png](../assets/setup_iis_mgr3.png)
 
-В появившемся диалоговом окне нажмите кнопку "New..." для регистрации нового типа файла:
+In the dialog box that appears, click the "New..." button to register a new file type:
 
 ![setup_iis_mgr4.png](../assets/setup_iis_mgr4.png)
 
-Добавьте тип файла "application/x-httpd-dbp" для расширения ".dbpx" и ".dbp".
+Add the file type "application/x-httpd-dbp" for the extensions ".dbpx" and ".dbp".
 
-После внесения изменений в конфигурацию web-сервера Microsoft IIS, не забудьте перезапустить его, чтобы данные изменения вступили в силу.
+After making changes to the Microsoft IIS web server configuration, remember to restart it so that the changes take effect.
 
-## Другие web-серверы {#other}
+## Other web servers {#other}
 
-dbPager Server можно интегрировать с любым другим web-сервером, поддерживающим модули расширения Common Gateway Interface 1.1 (CGI). Большинство web-серверов (Apache, IIS, lighthttpd, nginx) имеют такую поддержку. Для интеграции с такими web-серверами необходимо использовать dbPager Server в виде модуля CGI (`dbp_cgi`). Обратитесь к документации на используемый вами web-сервер для того, чтобы узнать, каким образом в нем подключаются CGI-модули.
+dbPager Server can be integrated with any other web server that supports Common Gateway Interface 1.1 (CGI) extension modules. Most web servers (Apache, IIS, lighthttpd, nginx) provide such support. To integrate with such web servers, you need to use dbPager Server as a CGI module (`dbp_cgi`). Consult the documentation for the web server you are using to learn how CGI modules are attached in it.
 
-В качестве примера рассмотрим подключение dbPager Server как CGI модуля к web-серверу Apache HTTP Server, для чего в файл конфигурации Apache `httpd.conf` необходимо добавить следующие строки:
+As an example, let us consider attaching dbPager Server as a CGI module to the Apache HTTP Server web server. To do this, add the following lines to the Apache configuration file `httpd.conf`:
 
 ```
 AddType application/x-httpd-dbp .dbp .dbpx
@@ -91,11 +91,11 @@ ScriptAlias /dbpager/ /usr/bin/
 Action  application/x-httpd-dbp /dbpager/dbp_cgi
 ```
 
-где `/usr/bin` — каталог, в котором находится CGI модуль dbPager Server (в Windows-системах может выглядеть как "C:/Program Files/dbPager Server/bin"), а dbp_cgi — имя CGI-модуля (в Windows-системах выглядит как `dbp_cgi.exe`).
+where `/usr/bin` is the directory containing the dbPager Server CGI module (on Windows systems it might look like "C:/Program Files/dbPager Server/bin"), and dbp_cgi is the name of the CGI module (on Windows systems it looks like `dbp_cgi.exe`).
 
-Использование dbPager Server в качестве модуля CGI имеет ряд недостатков, таких как недостаточная производительность работы при нагрузке, но и ряд преимуществ, например, возможность ограничения потребления системных ресурсов, поэтому для выбора варианта интеграции dbPager Server с конкретным web-сервером необходимо оценить преимущества и недостатки каждого из подходов, применительно к конкретному случаю.
+Using dbPager Server as a CGI module has a number of drawbacks, such as insufficient performance under load, but also a number of advantages, for example the ability to limit system-resource consumption. Therefore, to choose how to integrate dbPager Server with a particular web server, you need to weigh the advantages and disadvantages of each approach for the specific case.
 
-Генерация самоподписанного сертификата
+Generating a self-signed certificate
 
 ```
 openssl genrsa -out pkey.pem 2048

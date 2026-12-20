@@ -1,36 +1,36 @@
 ---
-title: "Модуль dbp_bdb"
-description: "Этот раздел посвящен модулю расширения возможностей языка dbPager средствами доступа к хранилищам данных на основе Oracle Berkeley DB — dbp_bdb."
+title: "The dbp_bdb module"
+description: "This section describes the dbPager language extension module dbp_bdb, which provides access to data stores based on Oracle Berkeley DB."
 ---
 
-> Этот раздел посвящен модулю расширения возможностей языка dbPager средствами доступа к хранилищам данных на основе Oracle Berkeley DB — dbp_bdb.
+> This section describes the dbPager language extension module dbp_bdb, which provides access to data stores based on Oracle Berkeley DB.
 
-## Введение {#overview}
+## Introduction {#overview}
 
-Хранилище Berkeley DB представляет собой высокопроизводительную базу данных. В отличие от классических реляционных СУБД, подразумевающих использование языка SQL для операций над данными, это хранилище основано на принципе организации данных как пары "ключ-значение". Подобный принцип организации хранения данных позволяет достичь впечатляющей производительности в случае, когда необходимо хранить слабоструктурированные данные, которые могут быть идентифицированы с помощью уникального имени (ключа). В настоящее время это популярный способ хранения данных в web-среде (базы данных NoSQL).
+A Berkeley DB store is a high-performance database. Unlike classical relational DBMSs, which imply using the SQL language for data operations, this store is based on the principle of organizing data as a "key-value" pair. Such a principle of data storage organization makes it possible to achieve impressive performance when it is necessary to store weakly structured data that can be identified by a unique name (key). This is currently a popular way of storing data in the web environment (NoSQL databases).
 
-Модуль `dbp_bdb` после его установки и регистрации в системе предоставляет в распоряжение разработчика несколько тегов для работы с хранилищами данных на основе Berkeley DB. Эти теги регистрируются в пространстве имен `http://dbpager.org.ru/schemas/dbp/3.0/bdb`. В дальнейшем, при описании тегов модуля, мы будем подразумевать, что псевдоним пространства имен определен как `bdb.`
+The `dbp_bdb` module, after being installed and registered in the system, provides the developer with several tags for working with Berkeley DB-based data stores. These tags are registered in the `http://dbpager.org.ru/schemas/dbp/3.0/bdb` namespace. Hereafter, when describing the module's tags, we will assume that the namespace alias is defined as `bdb.`.
 
-Работа с хранилищем сводится к подключению к хранилищу, получению или записи данных по ключу, что подробно будет рассмотрено далее.
+Working with a store comes down to connecting to the store and retrieving or writing data by key, which is considered in detail below.
 
-## Подключение к хранилищу данных {#storage}
+## Connecting to a data store {#storage}
 
-Для подключения к хранилищу данных используется тег `bdb:storage`:
+To connect to a data store, the `bdb:storage` tag is used:
 
 ```
 <bdb:storage href="имя файла" [id=имя]>
 ```
 
-Обязательный параметр `href` определяет имя файла хранилища данных.
+The required `href` parameter defines the name of the data store file.
 
-Необязательный параметр `id` — определяет синоним имени хранилища. Используется в том случае, когда необходимо одновременно работать с несколькими хранилищами. Если параметр не определен, то считается что данное подключение к хранилищу является текущим по умолчанию.
+The optional `id` parameter defines a synonym for the store name. It is used when it is necessary to work with several stores simultaneously. If the parameter is not defined, this connection to the store is considered the current default one.
 
-В случае, если файл хранилища, указанный параметром href, не существует, то он будет создан.
+If the store file specified by the href parameter does not exist, it will be created.
 
-В случае, если подключение к хранилищу будет произведено успешно, выполняются все вложенные в `bdb:storage` теги; в противном случае генерируется программное исключение.
+If the connection to the store is made successfully, all the tags nested in `bdb:storage` are executed; otherwise a program exception is raised.
 
-!!! example "подключение к хранилищу данных"
-    В данном примере создается подключение к двум хранилищам данных — options.db и docs.db. Предполагается, что хранилище options.db содержит данные о языке по умолчанию — пару "language.default"-"en", а хранилище docs.db — статьи на разных языках — пары "article.статья.язык"-"текст статьи".
+!!! example "connecting to a data store"
+    This example creates connections to two data stores — options.db and docs.db. It is assumed that the options.db store contains data about the default language — the pair "language.default"-"en" — and the docs.db store contains articles in various languages — the pairs "article.article.language"-"article text".
     Input:
     ```
     <bdb:storage href="../data/options.db">
@@ -49,43 +49,43 @@ description: "Этот раздел посвящен модулю расшире
     <p>This is an article on english language</p>
     ```
 
-## Получение данных {#get}
+## Retrieving data {#get}
 
-Для извлечения данных из хранилища по ключу используется тег `bdb:get`:
+To extract data from the store by key, the `bdb:get` tag is used:
 
 ```
 <bdb:get name="ключ" [storage="имя"]>
 ```
 
-Тег bdb:get должен быть вложен в тег bdb:storage.
+The bdb:get tag must be nested in the bdb:storage tag.
 
-Обязательный параметр тега, `name`, определяет имя ключа, с которым ассоциированы данные в хранилище.
+The tag's required `name` parameter defines the name of the key with which the data in the store is associated.
 
-Необязательный параметр `storage` определяет синоним имени хранилища, из которого будут извлекаться данные. Если параметр не определен, считается, что операция будет произведена в хранилище по умолчанию (с неопределенным параметром id).
+The optional `storage` parameter defines a synonym for the name of the store from which the data will be extracted. If the parameter is not defined, the operation is considered to be performed in the default store (with an undefined id parameter).
 
-При успешном выполнении выполняются все вложенные теги и в выходной поток помещается строка с значением найденной по ключу пары данных. В случае ошибки генерируется программное исключение.
+On successful completion, all the nested tags are executed and a string with the value of the data pair found by key is placed in the output stream. In case of an error, a program exception is raised.
 
-В вышеприведенном примере "подключение к хранилищу данных" демонстрируется использование тега bdb:get для получения данных из хранилища по ключу "language.default", после чего найденное значение ключа (допустим, "en") присваивается переменной lang. Во втором случае, значение, найденное по ключу "article.index.en" выводится в выходной поток, таким образом получая результат.
+In the "connecting to a data store" example above, the use of the bdb:get tag to retrieve data from the store by the key "language.default" is demonstrated, after which the found key value (say, "en") is assigned to the lang variable. In the second case, the value found by the key "article.index.en" is written to the output stream, thus obtaining the result.
 
-## Сохранение данных {#set}
+## Saving data {#set}
 
-Для добавления данных в хранилище или редактирования уже существующих данных, используется тег `bdb:set`:
+To add data to the store or edit existing data, the `bdb:set` tag is used:
 
 ```
 <bdb:set name="ключ" [storage="имя"]>значение</bdb:set>
 ```
 
-Тег bdb:set должен быть вложен в тег bdb:storage.
+The bdb:set tag must be nested in the bdb:storage tag.
 
-Обязательный параметр тега, `name`, определяет имя ключа, с которым ассоциированы данные в хранилище.
+The tag's required `name` parameter defines the name of the key with which the data in the store is associated.
 
-Необязательный параметр `storage` определяет синоним имени хранилища, из которого будут извлекаться данные. Если параметр не определен, считается, что операция будет произведена в хранилище по умолчанию (с неопределенным параметром id).
+The optional `storage` parameter defines a synonym for the name of the store from which the data will be extracted. If the parameter is not defined, the operation is considered to be performed in the default store (with an undefined id parameter).
 
-При успешном выполнении тега в хранилище добавляется новая пара "ключ"-"данные", где в качестве ключа используется значение параметра name, а в качестве ассоциированных данных — содержимое входного потока, образуещегося при выполнении вложенных тегов. В случае, если в хранилище уже имеются данные с таким-же ключом, производится обновление существующих данных. В случае возникновение ошибки генерируется программное исключение.
+On successful completion of the tag, a new "key"-"data" pair is added to the store, where the value of the name parameter is used as the key and the content of the input stream formed by executing the nested tags is used as the associated data. If the store already contains data with the same key, the existing data is updated. In case of an error, a program exception is raised.
 
-!!! example "Импорт текстового файла в хранилище данных"
-    В данном примере в хранилище ../data/docs.db импортируются данные из текстового файла в формате: `ключ1=значение ключ2=значение ... ключN=значение`
-    Сначала файл считывается и присваивается переменной file. После чего, содержимое переменной file сначала делится на строки, после чего каждая строка делится на пару ключ=значение, которые присваиваются переменным key и value. После этого происходит запись данных из этих переменных в хранилище.
+!!! example "Importing a text file into a data store"
+    In this example, data from a text file is imported into the ../data/docs.db store in the format: `ключ1=значение ключ2=значение ... ключN=значение`
+    First the file is read and assigned to the file variable. Then the content of the file variable is first split into lines, after which each line is split into a key=value pair, which are assigned to the key and value variables. After that, the data from these variables is written to the store.
     Input:
     ```
     <bdb:storage href="../data/docs.db">
@@ -109,24 +109,24 @@ description: "Этот раздел посвящен модулю расшире
     Import ключN...
     ```
 
-## Поиск данных {#find}
+## Searching for data {#find}
 
-Для поиска данных в хранилище по заданной части имени ключа используется тег `bdb:find`:
+To search for data in the store by a given part of the key name, the `bdb:find` tag is used:
 
 ```
 <bdb:find name="ключ" [storage="имя"]>
 ```
 
-Тег bdb:find должен быть вложен в тег bdb:storage.
+The bdb:find tag must be nested in the bdb:storage tag.
 
-Обязательный параметр тега, `name`, определяет часть имени ключа, с которой должно начинаться имя ключа данных в хранилище.
+The tag's required `name` parameter defines the part of the key name with which the name of the data key in the store must begin.
 
-Необязательный параметр `storage` определяет синоним имени хранилища, из которого будут извлекаться данные. Если параметр не определен, считается, что операция будет произведена в хранилище по умолчанию (с неопределенным параметром id).
+The optional `storage` parameter defines a synonym for the name of the store from which the data will be extracted. If the parameter is not defined, the operation is considered to be performed in the default store (with an undefined id parameter).
 
-При выполнении производится поиск пар "ключ"-"значение" с именами ключей, начинающихся со строки, заданной параметром `name`. Для каждого найденного ключа переменные `key` и `value` инициалируются именем ключа и данными, соответствующими этому ключу, после чего выполняются все вложенные теги. В случае ошибки генерируется программное исключение.
+During execution, "key"-"value" pairs are searched for with key names beginning with the string given by the `name` parameter. For each key found, the `key` and `value` variables are initialized with the key name and the data corresponding to that key, after which all the nested tags are executed. In case of an error, a program exception is raised.
 
-!!! example "Дамп хранилища данных"
-    В данном примере все содержимое хранилища ../data/docs.db выводится в поток вывода.
+!!! example "Data store dump"
+    In this example, the entire content of the ../data/docs.db store is written to the output stream.
     Input:
     ```
     <bdb:storage href="../data/docs.db">
@@ -142,24 +142,24 @@ description: "Этот раздел посвящен модулю расшире
     ключN=значение
     ```
 
-## Удаление данных {#del}
+## Deleting data {#del}
 
-Для удаления данных из хранилища используется тег `bdb:delete`:
+To delete data from the store, the `bdb:delete` tag is used:
 
 ```
 <bdb:delete name="ключ" [storage="имя"]>
 ```
 
-Тег bdb:delete должен быть вложен в тег bdb:storage.
+The bdb:delete tag must be nested in the bdb:storage tag.
 
-Обязательный параметр тега, `name`, определяет имя ключа, с которым ассоциированы данные в хранилище.
+The tag's required `name` parameter defines the name of the key with which the data in the store is associated.
 
-Необязательный параметр `storage` определяет синоним имени хранилища, из которого будут удаляться данные. Если параметр не определен, считается, что операция будет произведена в хранилище по умолчанию (с неопределенным параметром id).
+The optional `storage` parameter defines a synonym for the name of the store from which the data will be deleted. If the parameter is not defined, the operation is considered to be performed in the default store (with an undefined id parameter).
 
-При успешном выполнении из хранилища производится удаление данных, ассоциированных с заданным ключом, после чего выполняются все вложенные теги. В случае ошибки генерируется программное исключение.
+On successful completion, the data associated with the given key is deleted from the store, after which all the nested tags are executed. In case of an error, a program exception is raised.
 
-## Ссылки {#references}
+## References {#references}
 
-[Домашняя страница Oracle Berkeley DB](http://www.oracle.com/database/berkeley-db/)
+[Oracle Berkeley DB home page](http://www.oracle.com/database/berkeley-db/)
 
-[NoSQL на Wikipedia](http://en.wikipedia.org/wiki/NoSQL)
+[NoSQL on Wikipedia](http://en.wikipedia.org/wiki/NoSQL)

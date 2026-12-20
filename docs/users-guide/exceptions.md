@@ -1,21 +1,21 @@
 ---
-title: "Программные исключения"
-description: "Эта глава содержит информацию о концепции обработки ошибок сценария dbPager - программных исключениях."
+title: "Program exceptions"
+description: "This chapter describes the concept of error handling in dbPager scripts — program exceptions."
 ---
 
-> Эта глава содержит информацию о концепции обработки ошибок сценария dbPager - программных исключениях.
+> This chapter describes the concept of error handling in dbPager scripts — program exceptions.
 
-## Программные исключения {#overview}
+## Program exceptions {#overview}
 
-В процессе выполнения сценария dbPager может возникнуть ситуация, когда дальнейшее поведение программы не определено из-за возникшей ошибки. В этом случае можно говорить о возникновении исключительной ситуации.
+During the execution of a dbPager script, a situation may arise in which the program's further behaviour is undefined because of an error. In this case we can speak of an exceptional situation arising.
 
-При возникновении исключительной ситуации выполнение сценария приостанавливается и клиенту, вызвавшему этот сценарий, возвращается ответ с описанием ошибки.
+When an exceptional situation occurs, script execution is suspended and a response describing the error is returned to the client that called the script.
 
-В случае необходимости изменить поведение программы при возникновении программного исключения, можно перехватить программное исключение и произвести необходимые действия, продолжив обычное выполнение сценария. Также возможно самостоятельно возбуждать исключительные ситуации в случае возникновения логических ошибок при выполнении программы, обеспечивая унификацию обработки системных и логических (пользовательских) ошибок.
+If it is necessary to change the program's behaviour when a program exception occurs, you can catch the program exception and perform the necessary actions, continuing the normal execution of the script. It is also possible to raise exceptional situations yourself when logical errors occur during program execution, providing unified handling of both system and logical (user) errors.
 
-## Обработка исключительных ситуаций {#exceptions}
+## Handling exceptional situations {#exceptions}
 
-Для обработки (перехвата) исключительной ситуации, используется пара тегов `<dbp:try>` и `<dbp:catch>`. Фрагмент кода, в котором необходимо перехватить исключительную ситуацию, заключается в тег `<dbp:try>`. В него же вкладывается тег `<dbp:catch>`, в котором размещается код обработки ошибки:
+To handle (catch) an exceptional situation, the `<dbp:try>` and `<dbp:catch>` tags are used. The fragment of code in which an exceptional situation must be caught is enclosed in the `<dbp:try>` tag. The `<dbp:catch>` tag is nested inside it, and the error-handling code is placed in it:
 
 ```
 <dbp:try>
@@ -26,7 +26,7 @@ description: "Эта глава содержит информацию о кон�
 </dbp:try>
 ```
 
-Теги обработки исключительной ситуации могут быть вложенными. Если в теге `<dbp:catch>` возникает исключительная ситуация, то выполнение программы останавливается и происходит переход к обработчику исключительной ситуации на предыдущем уровне вложения:
+Exception-handling tags can be nested. If an exceptional situation arises in the `<dbp:catch>` tag, program execution stops and control passes to the exceptional-situation handler at the previous nesting level:
 
 ```
 <dbp:try>
@@ -44,26 +44,26 @@ description: "Эта глава содержит информацию о кон�
 </dbp:try>
 ```
 
-При возникновении исключительной ситуации во фрагменте кода, заключенного в тег `<dbp:try>`, происходит выполнение кода, вложенного в тег `<dbp:catch>`. При этом тег `<dbp:catch>` автоматически инициализирует переменную `error_message`, содержащую текст с сообщением об ошибке, возникшей при исключительной ситуации.
+When an exceptional situation occurs in the fragment of code enclosed in the `<dbp:try>` tag, the code nested in the `<dbp:catch>` tag is executed. The `<dbp:catch>` tag then automatically initializes the `error_message` variable, containing the text of the error message that arose during the exceptional situation.
 
-Результаты работы кода, вложенного в `<dbp:try>`, возвращаются клиенту только в случае, если при его исполнении не возникло исключительных ситуаций.
+The results of the code nested in `<dbp:try>` are returned to the client only if no exceptional situations occurred during its execution.
 
-## Возбуждение исключительных ситуаций {#throw}
+## Raising exceptional situations {#throw}
 
-Для возбуждения исключительной ситуации используется тег `<dbp:throw>`:
+To raise an exceptional situation, the `<dbp:throw>` tag is used:
 
 ```
 <dbp:throw message="текст"/>
 ```
 
-Обязательный параметр `message` должен содержать текст сообщения об ошибке, который будет доступен в качестве переменной `error_message` при обработке ошибки в коде, вложенном в тег `catch`.
+The required `message` parameter must contain the error message text, which will be available as the `error_message` variable when handling the error in the code nested in the `catch` tag.
 
-В нижеследующем примере демонстрируется использование возможности централизованной обработки ошибок с помощью тегов операций над исключительными ситуациями:
+The following example demonstrates using the centralized error-handling capability with the exceptional-situation operation tags:
 
-!!! example "Калькулятор"
-    В этом примере мы усовершенствуем калькулятор, описанный в разделе "[Переменные и выражения](../variables/#expressions)", дополнив его возможностью проверки корректности пользовательского ввода, а также защитив сценарий от возможности вызова пользователем [внешних функций](../variables/#expressions_operands) в целях безопасности.
-    Калькулятор функционирует так же, как и описано в разделе "[Переменные и выражения](../variables/#expressions)", за исключением того, что если пользователь введет некорректное выражение для вычисления, выполнение тега с выводом результата вычисления (`<p>Результат: {{$expr}}</p>`) прерывается и вместо этого происходит выполнение кода, вложенного в тег перехвата исключительной ситуации `<dbp:catch>`, а именно вывод сообщения об ошибке. В случае если пользователь введет выражение, содержащее символ "@", то возбуждается исключительная ситуация и также происходит выполнение кода, вложенного в тег `<dbp:catch>`.
-    В этом примере предполагается, что пользователь при вводе выражения для вычисления забыл закрывающую скобку в выражении "`(2 + 3)*2`".
+!!! example "Calculator"
+    In this example we improve the calculator described in the "[Variables and expressions](../variables/#expressions)" section, adding the ability to check the correctness of user input, and also protecting the script from the possibility of the user calling [external functions](../variables/#expressions_operands) for security reasons.
+    The calculator works as described in the "[Variables and expressions](../variables/#expressions)" section, except that if the user enters an incorrect expression for evaluation, execution of the tag that outputs the evaluation result (`<p>Результат: {{$expr}}</p>`) is interrupted and, instead, the code nested in the exceptional-situation catch tag `<dbp:catch>` runs — namely, outputting an error message. If the user enters an expression containing the "@" character, an exceptional situation is raised and the code nested in the `<dbp:catch>` tag runs as well.
+    This example assumes that the user forgot the closing parenthesis in the expression "`(2 + 3)*2`" when entering it for evaluation.
     Input:
     ```
     <?xml version="1.0" encoding="UTF-8" ?>

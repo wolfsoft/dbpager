@@ -21,7 +21,7 @@
 # Boston, MA  02110-1301  USA
 #
 
-FROM debian:bookworm AS builder
+FROM debian:trixie AS builder
 
 WORKDIR /root
 
@@ -31,20 +31,17 @@ COPY . dbpager/
 # Install dependencies, compile from sources, cleaning up
 # N.B.: debian buster's gcc 8 is broken (dbp::system segfaults)
 RUN export DEBIAN_FRONTEND=noninteractive && export LANG=C \
-	&& export CXXFLAGS="-std=c++11 -O2 -pipe" \
-	&& echo "deb http://deb.debian.org/debian bookworm-backports main contrib non-free non-free-firmware" >> /etc/apt/sources.list \
+	&& export CXXFLAGS="-std=c++17 -O2 -pipe" \
+	&& echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" >> /etc/apt/sources.list \
 	\
-	&& apt-get update && apt-get -y install gnupg curl \
+	&& apt-get update && apt-get -y install gnupg curl git build-essential autoconf automake autopoint libtool autotools-dev xsltproc scons netbase \
 	\
-	&& curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o "/etc/apt/keyrings/postgresql.gpg" \
-	&& echo "deb [signed-by=/etc/apt/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ bookworm-pgdg main" >> /etc/apt/sources.list \
+	&& apt-get -y install libssl-dev unixodbc-dev \
 	\
-	&& apt-get -y install gcc g++ git autopoint libtool automake pkg-config gettext autoconf autotools-dev xsltproc scons build-essential netbase libssl-dev unixodbc-dev \
-	\
-	&& git clone -b migrate-to-c11 --single-branch https://github.com/wolfsoft/libdcl.git \
+	&& git clone --single-branch https://github.com/wolfsoft/libdcl.git \
 	&& cd libdcl && ./autogen.sh && ./configure --disable-gtk --disable-qt --disable-winapi --disable-doxygen-doc --without-apache && make -j`nproc` && make install && cd .. \
 	\
-	&& apt-get -y install libcurl4-openssl-dev libpq-dev libpqxx-dev libjsoncpp-dev libdb++-dev libsqlite3-dev libxml2-dev libxslt1-dev libpcre3-dev libpcrecpp0v5 libmemcached-dev libevent-dev uuid-dev libboost-thread-dev libboost-filesystem-dev libboost-system-dev libhiredis-dev libmosquitto-dev libmosquittopp-dev libldap2-dev \
+	&& apt-get -y install libcurl4-openssl-dev libpq-dev libpqxx-dev libjsoncpp-dev libdb++-dev libsqlite3-dev libxml2-dev libxslt1-dev libpcre2-dev libmemcached-dev libevent-dev uuid-dev libboost-thread-dev libboost-filesystem-dev libboost-system-dev libhiredis-dev libmosquitto-dev libmosquittopp-dev libldap2-dev \
 	\
 	&& cd dbpager && ./autogen.sh && ./configure --disable-dbp_cgi --disable-mod_dbp --disable-dbp_isapi --disable-dbp_mongo --disable-dbp_script && make -j`nproc` && make install && cd .. \
 	\
@@ -54,22 +51,19 @@ RUN export DEBIAN_FRONTEND=noninteractive && export LANG=C \
 # System configuration
 RUN sed -i "s;^# bind = .*$;bind = :9000;g" /usr/local/etc/dbpager/dbpager.conf
 
-FROM debian:bookworm
+FROM debian:trixie
 
 COPY --from=builder /usr/local/ /usr/local/
 
 RUN export DEBIAN_FRONTEND=noninteractive && export LANG=C \
 	&& export CXXFLAGS="-std=c++11 -O2 -pipe" \
-	&& echo "deb http://deb.debian.org/debian bookworm-backports main contrib non-free non-free-firmware" >> /etc/apt/sources.list \
+	&& echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" >> /etc/apt/sources.list \
 	\
 	&& apt-get update && apt-get -y install gnupg curl \
 	\
-	&& curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o "/etc/apt/keyrings/postgresql.gpg" \
-	&& echo "deb [signed-by=/etc/apt/keyrings/postgresql.gpg] http://apt.postgresql.org/pub/repos/apt/ bookworm-pgdg main" >> /etc/apt/sources.list \
-	\
 	&& apt-get -y install netbase libssl-dev unixodbc-dev \
 	&& apt-get -y install libcurl4-openssl-dev \
-	&& apt-get -y install libpq-dev libpqxx-dev libjsoncpp-dev libdb++-dev libsqlite3-dev libxml2-dev libxslt1-dev libpcre3-dev libpcrecpp0v5 libmemcached-dev libevent-dev uuid-dev libboost-thread-dev libboost-filesystem-dev libboost-system-dev libhiredis-dev libmosquitto-dev libmosquittopp-dev libldap2-dev \
+	&& apt-get -y install libpq-dev libpqxx-dev libjsoncpp-dev libdb++-dev libsqlite3-dev libxml2-dev libxslt1-dev libpcre2-dev libmemcached-dev libevent-dev uuid-dev libboost-thread-dev libboost-filesystem-dev libboost-system-dev libhiredis-dev libmosquitto-dev libmosquittopp-dev libldap2-dev \
 	&& apt-get -y remove wget gnupg *-dev *-doc \
 	&& apt-mark manual `dpkg -l | awk '($1 == "ii") && ($2 ~ /^lib|lib$/) { print $2 }'` \
 	&& apt-get -y autoremove --purge \

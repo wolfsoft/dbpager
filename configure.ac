@@ -20,8 +20,8 @@
 #
 
 # initialization
-AC_INIT([dbpager], [3.3.2], [dennis.prochko@gmail.com])
-AC_PREREQ([2.63])
+AC_INIT([dbpager],[3.3.2],[dennis.prochko@gmail.com])
+AC_PREREQ([2.72])
 AC_CONFIG_AUX_DIR(build)
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR([m4])
@@ -67,7 +67,7 @@ AM_GNU_GETTEXT([external])
 AM_GNU_GETTEXT_VERSION([0.18])
 
 # check for programs
-AC_ISC_POSIX
+AC_SEARCH_LIBS([strerror],[cposix])
 # C++17 is required: libpqxx 7.x (Debian trixie) uses C++17 features
 AC_PROG_CXX
 AX_CXX_COMPILE_STDCXX_17([noext],[mandatory])

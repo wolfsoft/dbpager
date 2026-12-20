@@ -77,6 +77,8 @@ rm -f ltmain.sh
 rm -f libtool
 rm -f compile
 rm -f mimetic/config.h.in
+rm -f mkinstalldirs
+rm -f INSTALL
 
 cd ../..
 cd src/fcgi-2.4.1-SNAP-0910052249
@@ -101,6 +103,8 @@ rm -f ltmain.sh
 rm -f libtool
 rm -f compile
 rm -f fcgi_config.h.in
+rm -f mkinstalldirs
+rm -f INSTALL
 
 cd ../..
 # delete all temporary and backup files

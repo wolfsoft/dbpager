@@ -1,51 +1,50 @@
 ---
-title: "Переменные и выражения"
-description: "В этом разделе Вы найдете информацию о том, как объявлять переменные, получать и изменять их значения, а также о выражениях и об использовании переменных в выражениях."
+title: "Variables and expressions"
+description: "This section describes how to declare variables, retrieve and change their values, as well as expressions and the use of variables in expressions."
 ---
 
-> В этом разделе Вы найдете информацию о том, как объявлять переменные, получать и изменять их значения, а также о выражениях и об использовании переменных в выражениях.
+> This section describes how to declare variables, retrieve and change their values, as well as expressions and the use of variables in expressions.
 
-## Переменные {#vars}
+## Variables {#vars}
 
-Как и в любом другом языке программирования, в языке dbPager имеется возможность определять переменные с именем и соответствующим ему значением и в будущем обращаться к переменной по имени, получая ее значение, а также изменять значение переменной.
+As in any other programming language, the dbPager language makes it possible to define variables with a name and a corresponding value and later refer to the variable by name, obtaining its value, as well as changing the variable's value.
 
-### Определение переменных
+### Defining variables
 
-Для определения переменной используется тег `<dbp:var>`, с обязательным параметром - именем переменной и двумя необязательными параметрами - начальным значением переменной и типом переменной, определяющим ее область видимости:
+To define a variable, the `<dbp:var>` tag is used, with a required parameter — the variable name — and two optional parameters: the variable's initial value and the variable type, which determines its scope:
 
 ```
 <dbp:var name="имя[,имя...]" [value="значение"] [type="тип"]>
 ```
 
-В качестве имени переменной (параметр `name`) может выступать любая строка из латинских букв и цифр, но имя переменной не может начинаться с цифры. Имя переменной регистронезависимо, т.е. "Variable" и "VaRiaBle" обозначают одну и ту же переменную. При необходимости определить несколько переменных одним оператором (и при необходимости инициализировать их одним и тем же значением) можно указать несколько имен переменных, разделяя их запятой.
+Any string of Latin letters and digits can serve as the variable name (the `name` parameter), but the variable name cannot start with a digit. The variable name is case-insensitive, i.e. "Variable" and "VaRiaBle" denote the same variable. If it is necessary to define several variables with one statement (and, if necessary, initialize them with the same value), you can specify several variable names, separated by a comma.
 
-Начальное значение переменной (параметр `value`) - необязательный параметр; по умолчанию переменная инициализируется пустой строкой, но при необходимости, можно задать любое другое начальное значение.
+The variable's initial value (the `value` parameter) is an optional parameter; by default the variable is initialized with an empty string, but if necessary you can set any other initial value.
 
-Тип переменной (параметр `type`) - необязательный параметр, определяющий область видимости переменной. По умолчанию переменная является [локальной](./#var_types).
+The variable type (the `type` parameter) is an optional parameter that determines the variable's scope. By default the variable is [local](./#var_types).
 
-При успешном определении и инициализации переменной заданным значением, происходит последовательное выполнение вложенных тегов. В случае возникновения ошибки определения или инициализации переменной генерируется [программное исключение](../exceptions/).
+When the variable is successfully defined and initialized with the given value, the nested tags execute in sequence. If an error occurs while defining or initializing the variable, a [program exception](../exceptions/) is raised.
 
-### Типы переменных {#var_types}
+### Variable types {#var_types}
 
-Тип переменной определяет ее область видимости, т.е. место сценария, где заданная переменная определена, а также время жизни переменной. Тип переменной задается при ее определении как параметр `type` тега `<dbp:var>`. Тип переменной может принимать одно из следующих значений:
+The variable type determines its scope, i.e. the place in the script where the given variable is defined, as well as the variable's lifetime. The variable type is set when it is defined, as the `type` parameter of the `<dbp:var>` tag. The variable type can take one of the following values:
 
-| Тип | Описание |
+| Type | Description |
 |---|---|
-| local | Локальная переменная (по умолчанию); область видимости переменной ограничена дочерними узлами тега `<dbp:var>`. |
-| user | Переменная пользователя; переменная определена как во всех дочерних, так и во всех следующих узлах тега `<dbp:var>`. Более того, значение переменной доступно и при повторном вызове сценария, а также в других сценариях dbPager, вызываемых тем же пользователем, чем обеспечивается рабочий сеанс пользователя до тех пор, пока пользователь не прервет свой сеанс*. |
-| global | Глобальная переменная; область видимости переменной идентично глобальным переменным. В отличие от глобальных переменных, они определены постоянно, даже если пользователь прерывал свой рабочий сеанс**. |
+| local | A local variable (the default); the variable's scope is limited to the child nodes of the `<dbp:var>` tag. |
+| user | A user variable; the variable is defined in all the child nodes as well as all the following nodes of the `<dbp:var>` tag. Moreover, the variable's value is also available when the script is called again, and in other dbPager scripts called by the same user, which provides a user working session until the user terminates their session*. |
+| global | A global variable; the variable's scope is identical to global variables. Unlike global variables, they are defined permanently, even if the user has terminated their working session**. |
 
-\* Переменные пользователя не передаются на компьютер пользователя, а хранятся в течение ограниченного периода времени на сервере, поэтому вполне безопасно хранить в них конфиденциальную информацию, такую как пароль пользователя и даже признак успешной авторизации.
+\* User variables are not transferred to the user's computer but are stored on the server for a limited period of time, so it is quite safe to store confidential information in them, such as the user's password and even the successful-authorization flag.
 
-\*\* Глобальные переменные с помощью механизма cookies сохраняются на компьютере пользователя, поэтому время их существования не ограничено. Хранить конфиденциальную информацию в таких переменных с точки зрения безопасности нецелесообразно.
+\*\* Global variables are stored on the user's computer using the cookies mechanism, so their lifetime is not limited. From a security standpoint it is inadvisable to store confidential information in such variables.
 
 !!! note "Note"
-    Функционирование глобальных переменных и переменных пользователя основано на поддержке `cookies` программным обеспечением пользователя. В случае отсутствия поддержки cookies (например, в web-браузере пользователя такая возможность отключена) глобальные переменные не могут быть инициализированы при повторном вызове сценария.
+    The operation of global variables and user variables is based on the user's software supporting `cookies`. If cookies are not supported (for example, the user's web browser has this feature disabled), global variables cannot be initialized when the script is called again.
 
+### Redefining variables {#var_redecl}
 
-### Переопределение переменных {#var_redecl}
-
-При повторном определении с помощью тега `<dbp:var>` переменной с именем, уже определенном в текущем уровне вложения, происходит переопределение переменной. При этом во всех вложенных в `<dbp:var>` тегах становится доступна переопределенная переменная, а при выходе из тега `<dbp:var>` - становится доступна ранее определенная переменная:
+When a variable whose name is already defined at the current nesting level is defined again using the `<dbp:var>` tag, the variable is redefined. In this case, the redefined variable becomes available in all the tags nested in `<dbp:var>`, and when exiting the `<dbp:var>` tag the previously defined variable becomes available again:
 
 ```
 <!-- объявляем переменную "a" -->
@@ -62,22 +61,22 @@ description: "В этом разделе Вы найдете информаци�
 </dbp:var>
 ```
 
-### Операции с переменными
+### Operations on variables
 
-Для присвоения значения определенной ранее переменной используется тег `<dbp:set>`, с обязательным параметром - именем переменной (`name`):
+To assign a value to a previously defined variable, the `<dbp:set>` tag is used, with a required parameter — the variable name (`name`):
 
 ```
 <dbp:set name="имя">значение</set>
 ```
 
-При изменении значения переменной сначала производится поиск заданной переменной в текущем уровне вложения; если переменная с таким именем определена, происходит изменение её значения, если не определена, происходит поиск переменной с таким именем в предыдущем уровне вложения и так далее, до тех пор, пока переменная не будет найдена. Если переменная для изменения не определена на всех уровнях иерархии сценария, возбуждается программное исключение.
+When changing a variable's value, the given variable is first searched for at the current nesting level; if a variable with such a name is defined, its value is changed; if it is not defined, a variable with such a name is searched for at the previous nesting level, and so on, until the variable is found. If the variable to be changed is not defined at any level of the script hierarchy, a program exception is raised.
 
-Получить значение переменной можно с помощью простого выражения `{$имя переменной}`; кроме того, можно использовать значения переменных в [более сложных выражениях](./#expressions).
+You can obtain a variable's value using the simple expression `{$имя переменной}`; in addition, you can use variable values in [more complex expressions](./#expressions).
 
-При выполнении тега dbp:set выполняются все вложенные в него теги; содержимое выходного потока выполнения этих тегов используется в качестве значения присваиваемой переменной. Таким образом, результат выполнения подпрограммы можно присвоить заданной переменной вместо вывода в выходной поток программы.
+When the dbp:set tag executes, all the tags nested in it execute; the content of the output stream of these tags is used as the value assigned to the variable. Thus, the result of executing a subroutine can be assigned to a given variable instead of being written to the program's output stream.
 
-!!! example "Переменные"
-    Этот пример демонстрирует определение переменной, её переопределение и изменение её значения.
+!!! example "Variables"
+    This example demonstrates defining a variable, redefining it, and changing its value.
     Input:
     ```
     <dbp:var name="a,b" value="test">
@@ -100,21 +99,21 @@ description: "В этом разделе Вы найдете информаци�
 
     ```
 
-## Предопределенные переменные {#consts}
+## Predefined variables {#consts}
 
-Перед выполнением сценария dbPager Server инициализирует ряд переменных, доступных в любом месте кода сценария. В первую очередь, это [аргументы сценария приложения](../overview/), полученные из запроса пользователя; каждый аргумент преобразуется в переменную с именем, совпадающим с именем аргумента и соответствующим значением.
+Before the script executes, dbPager Server initializes a number of variables that are available anywhere in the script code. First of all, these are the [application script arguments](../overview/) obtained from the user's request; each argument is converted into a variable whose name matches the argument name and whose value corresponds to it.
 
-Например, если пользователь с помощью Web-браузера вызывал сценарий dbPager через Web-сервер с помощью следующего URL: `http://www.server.com/script.dbpx?action=search&what=search+string` то перед выполнением сценария script.dbpx dbPager Server автоматически создаст переменные `action` и `what`, содержащие значения `search` и `search string` соответственно.
+For example, if a user called a dbPager script through a web server via a web browser using the following URL: `http://www.server.com/script.dbpx?action=search&what=search+string`, then before the script.dbpx script executes dbPager Server will automatically create the `action` and `what` variables, containing the values `search` and `search string` respectively.
 
-Кроме переменных, представляющих собой аргументы приложения, доступны переменные, автоматически инициализируемые сервером — это значения заголовков HTTP-запроса клиента. Имена этих переменных состоят из префикса `HTTP_` и имени HTTP-заголовка, у которого символ "тире" заменен на символ подчёркивания, например: HTTP_CONTENT_TYPE, HTTP_CONTENT_LANGUAGE и др.
+In addition to the variables representing application arguments, variables automatically initialized by the server are available — these are the values of the client's HTTP request headers. The names of these variables consist of the `HTTP_` prefix and the name of the HTTP header, with the "hyphen" character replaced by an underscore character, for example: HTTP_CONTENT_TYPE, HTTP_CONTENT_LANGUAGE, and so on.
 
-## Автоматически создаваемые переменные {#auto}
+## Automatically created variables {#auto}
 
-Помимо определения переменной с помощью `<dbp:var>`, некоторые другие теги dbPager могут автоматически определять и устанавливать определенный набор локальных переменных. Документация на такие теги, в таком случае, приводит перечень переменных, которые могут автоматически создаваться.
+In addition to defining a variable with `<dbp:var>`, some other dbPager tags can automatically define and set a specific set of local variables. The documentation for such tags then lists the variables that can be created automatically.
 
-!!! example "Автоматически создаваемые переменные"
-    Тег `<dbp:sql>` автоматически создает переменные с именами, равными именам выбираемых полей базы данных, инициализируя их значениями полей в каждой итерации выборки данных.
-    Предположим, что БД содержит таблицу `users`, содержащую поля `user_name` и `user_surname` и в таблице находится 2 записи: ('Ivan', 'Pupkin') и ('Sasha', 'Shulgin').
+!!! example "Automatically created variables"
+    The `<dbp:sql>` tag automatically creates variables whose names equal the names of the selected database fields, initializing them with the field values in each iteration of the data selection.
+    Suppose the database contains a `users` table with the fields `user_name` and `user_surname`, and the table contains 2 records: ('Ivan', 'Pupkin') and ('Sasha', 'Shulgin').
     Input:
     ```
     <table>
@@ -151,30 +150,29 @@ description: "В этом разделе Вы найдете информаци�
     ```
 
 !!! caution "Caution"
-    Если автоматически создаваемая переменная совпадет по имени с переменной, определенной на предыдущем уровне иерархии сценария, то, естественно, ее значение будет на этом уровне вложения переопределено, что может привести к несколько неожиданным результатам, поскольку в теге, создавшим переменные с таким же именем автоматически и в его подуровнях будут использоваться значения этих автоматических переменных, а не объявленных выше.
+    If an automatically created variable matches by name a variable defined at a previous level of the script hierarchy, then, naturally, its value will be redefined at this nesting level, which can lead to somewhat unexpected results, because in the tag that created the variables with the same name automatically, and in its sublevels, the values of these automatic variables will be used, rather than those declared above.
 
+## Expressions {#expressions}
 
-## Выражения {#expressions}
+An expression is a sequence of [operations](./#expressions_operations) and [operands](./#expressions_operands) (the arguments of operations) that specifies a computation. The computation can produce a value as its result or raise side effects — a [program exception](../exceptions/).
 
-Выражение - это последовательность [операций](./#expressions_operations) и [операндов](./#expressions_operands) (аргументов операций), которая задает вычисление. Вычисление может выдавать в качестве результата значение или вызывать побочные эффекты - [программное исключение](../exceptions/).
-
-Сценарий dbPager может содержать выражения, заключаемые в коде сценария в фигурные скобки:
+A dbPager script can contain expressions, enclosed in curly braces in the script code:
 
 ```
 Переменная a равна {$a}, а переменная b: {$b}.
 Сумма переменных a и b равна: {$a+$b}.
 ```
 
-При необходимости использовать в тексте фигурные скобки, не являющиеся частью выражения, необходимо их предварять символом наклонной влево черты (слэша):
+If it is necessary to use curly braces in the text that are not part of an expression, they must be preceded by a forward slash (slash) character:
 
 ```
 \{Текст, окруженный фигурными скобками\}
 ```
 
-При выполнении кода сценария dbPager происходит вычисление значения выражения и вместо кода выражения подставляется это значение, в независимости от месторасположения выражения: выражение с одинаковым успехом может быть использовано как в тексте, так и в значениях параметров тегов dbPager.
+When dbPager script code executes, the expression's value is computed and this value is substituted in place of the expression code, regardless of where the expression is located: an expression can be used with equal success both in text and in the values of dbPager tag parameters.
 
-!!! example "Переменные и выражения"
-    В этом примере показано использование тега `<dbp:var>` для определения переменной и ее инициализации, использование выражений для инициализации переменной, а также использование выражений в тексте сценария.
+!!! example "Variables and expressions"
+    This example shows using the `<dbp:var>` tag to define a variable and initialize it, using expressions to initialize a variable, and using expressions in the script text.
     Input:
     ```
     <dbp:var name="a1" value="2">
@@ -190,14 +188,14 @@ description: "В этом разделе Вы найдете информаци�
 
     ```
 
-Выражения в сценариях dbPager могут быть вложенными. В таком случае сначала вычисляется выражение максимальной глубины, затем его результат подставляется в выражение предыдущего уровня вложенности и вычисление значения выражения повторяется.
+Expressions in dbPager scripts can be nested. In that case, the expression of maximum depth is computed first, then its result is substituted into the expression of the previous nesting level and the computation of the expression value is repeated.
 
-Это свойство выражений может быть эффективно использовано для вычисления значений выражений, не известных на момент исполнения сценария (задаваемых пользователем) и при обращении к переменным и функциям, имена которых необходимо вычислить до вычисления выражения.
+This property of expressions can be effectively used to compute the values of expressions that are not known at the time the script executes (set by the user), and when referring to variables and functions whose names must be computed before the expression is evaluated.
 
-!!! example "Калькулятор"
-    В этом примере показано использование вложенных выражений для вычисления формул, задаваемых пользователем - реализация простейшего, но полнофункционального калькулятора.
-    При первом выполнении сценария генерируется HTML-страница, содержащая форму для заполнения пользователем. Переменная `expr` при этом пока не определена, поэтому попытка получить её значение для отображения в поле ввода и в строке с результатом приведёт к получению пустой строки.
-    После ввода пользователем выражения, которое необходимо вычислить (в данном примере предполагается, что пользователь ввёл выражение `(2 + 3)*2`) и отправки запроса, происходит повторное выполнение сценария. При повторном выполнении переменная `expr` уже будет определена и инициализирована строкой `(2 + 3)*2`, так как dbPager Server создаст эту переменную автоматически, поскольку она будет передана Web-браузером пользователя. В строку ввода попадет значение этой переменной (`(2 + 3)*2`), но вот в поле с результатом это выражение вложено в другое, поэтому произойдет вычисление содержимого переменной, т.е. результат вычисления выражения, заданного пользователем.
+!!! example "Calculator"
+    This example shows using nested expressions to compute formulas set by the user — an implementation of the simplest but fully functional calculator.
+    On the first execution of the script, an HTML page is generated containing a form for the user to fill in. The `expr` variable is not yet defined, so an attempt to obtain its value for display in the input field and in the result line will produce an empty string.
+    After the user enters the expression to be computed (in this example it is assumed that the user entered the expression `(2 + 3)*2`) and submits the request, the script executes again. On the second execution the `expr` variable will already be defined and initialized with the string `(2 + 3)*2`, because dbPager Server will create this variable automatically, since it will be passed by the user's web browser. The value of this variable (`(2 + 3)*2`) will end up in the input field, but in the result field this expression is nested inside another, so the content of the variable will be computed, i.e. the result of computing the expression set by the user.
     Input:
     ```
     <?xml version="1.0" encoding="UTF-8" ?>
@@ -237,65 +235,64 @@ description: "В этом разделе Вы найдете информаци�
 
     ```
 
-### Операции {#expressions_operations}
+### Operations {#expressions_operations}
 
-Арифметические операции используются при вычислениях с числами. При попытке использовать арифметические операции над строками (переменными, не являющимися числами), возбуждается программное исключение. Ниже представлен перечень всех арифметических операций, поддерживаемых dbPager Server:
+Arithmetic operations are used in computations with numbers. If an attempt is made to use arithmetic operations on strings (variables that are not numbers), a program exception is raised. Below is the list of all arithmetic operations supported by dbPager Server:
 
-| Операция | Описание |
+| Operation | Description |
 |---|---|
-| + | сложение |
-| - | вычитание, в случае проведения операции над двумя операндами, либо смена знака у числа, в случае проведения операции над одним операндом (унарная операция). |
-| * | умножение |
-| / | деление |
-| ^ | возведение в степень |
+| + | addition |
+| - | subtraction, when the operation is performed on two operands, or sign change of a number, when the operation is performed on one operand (unary operation). |
+| * | multiplication |
+| / | division |
+| ^ | exponentiation |
 
-Логические операции используются для сравнения операндов:
+Logical operations are used to compare operands:
 
-| Операция | Описание |
+| Operation | Description |
 |---|---|
-| < | Меньше. Результат операции равен единице, если левый операнд меньше правого и нулю в противном случае. |
-| <= | Меньше или равно. Результат операции равен единице, если левый операнд меньше либо равен правому и нулю в противном случае. |
-| > | Больше. Результат операции равен единице, если левый операнд больше правого и нулю в противном случае. |
-| >= | Больше или равно. Результат операции равен единице, если левый операнд больше либо равен правому и нулю в противном случае. |
-| = | Равно. Результат операции равен единице, если левый операнд равен правому и нулю в противном случае. |
-| != или <> | Не равно. Результат операции равен единице, если левый операнд не равен правому и нулю в противном случае. |
-| & | "И". Результат операции равен единице, если и левый и правый операнды равны единице и нулю в противном случае. |
-| \| | "ИЛИ". Результат операции равен единице, если либо левый, либо правый операнды равны единице и нулю в противном случае. |
-| ! | "НЕ" (унарная операция). Результат операции равен единице, если правый операнд равен нулю и нулю в противном случае. |
+| < | Less than. The result of the operation is one if the left operand is less than the right operand, and zero otherwise. |
+| <= | Less than or equal. The result of the operation is one if the left operand is less than or equal to the right operand, and zero otherwise. |
+| > | Greater than. The result of the operation is one if the left operand is greater than the right operand, and zero otherwise. |
+| >= | Greater than or equal. The result of the operation is one if the left operand is greater than or equal to the right operand, and zero otherwise. |
+| = | Equal. The result of the operation is one if the left operand equals the right operand, and zero otherwise. |
+| != or <> | Not equal. The result of the operation is one if the left operand does not equal the right operand, and zero otherwise. |
+| & | "AND". The result of the operation is one if both the left and right operands equal one, and zero otherwise. |
+| \| | "OR". The result of the operation is one if either the left or the right operand equals one, and zero otherwise. |
+| ! | "NOT" (unary operation). The result of the operation is one if the right operand equals zero, and zero otherwise. |
 
 !!! note "Note"
-    В связи с особенностями XML-формата, символы "<" и "&" имеют специальное значение, поэтому в коде сценария должны использоваться их эквиваленты - "&lt;" и "&amp;" соответственно. В противном случае файл сценария не сможет быть загружен, так как не будет являться конформным XML-документом.
+    Due to the peculiarities of the XML format, the "<" and "&" characters have a special meaning, so their equivalents — "&lt;" and "&amp;" respectively — must be used in the script code. Otherwise the script file will not be able to be loaded, because it will not be a conforming XML document.
 
+When using logical operations, the operands are first converted to numbers and the comparison is performed, and if one of the operands cannot be converted to a number, the comparison is performed on the strings.
 
-При использовании логических операций, операнды сначала приводятся к числам и производится сравнение, а в случае, когда один из операндов не может быть приведен к числу - сравнение выполняется над строками.
+The operator execution priorities are the arithmetic ones. First the exponentiation, multiplication, and division operations are performed, after which the addition and subtraction operations are performed. Finally, the logical operations are executed last. If it is necessary to change the operator execution priority, use parentheses.
 
-Приоритеты выполнения операций - арифметические. В первую очередь выполняются операции возведения в степень, умножение и деление, после чего выполняются операции сложения и вычитания. Наконец, последними исполняются логические операции. При необходимости изменить приоритет выполнения операций, используйте скобки.
+### Operands {#expressions_operands}
 
-### Операнды {#expressions_operands}
+The operands in an expression can be variables, numeric and string constants, built-in and external functions. The table below lists the operands supported by dbPager Server:
 
-Операндами в выражении могут быть переменные, числовые и строковые константы, встроенные и внешние функции. В нижеследующей таблице приведен перечень поддерживаемых dbPager Server операндов:
-
-| Операнд | Название | Описание |
+| Operand | Name | Description |
 |---|---|---|
-| `$имя` | Переменная | Значением операнда является значение определенной переменной с заданным именем. Если переменная не определена, значение операнда - пустая строка. |
-| `имя`(`[аргумент1[,аргумент2...]]`) | Встроенная функция |  |
-| `@имя`(`[аргумент1[,аргумент2...]]`) | Внешняя функция |  |
-| `"текст"` | Строковая константа | Строковая константа, ноль или более символов, заключенных в одинарные или двойные кавычки. |
-| число | Числовая константа | Десятичное число, в качестве разделителя дробной и целой части используется точка. |
+| `$имя` | Variable | The value of the operand is the value of the defined variable with the given name. If the variable is not defined, the operand value is an empty string. |
+| `имя`(`[аргумент1[,аргумент2...]]`) | Built-in function |  |
+| `@имя`(`[аргумент1[,аргумент2...]]`) | External function |  |
+| `"текст"` | String constant | A string constant, zero or more characters enclosed in single or double quotes. |
+| число | Numeric constant | A decimal number; a dot is used as the separator between the fractional and integer parts. |
 
-### Функции
+### Functions
 
-Для использования в выражениях доступен ряд функций. Функции принимают аргументы, перечисляемые в скобках за именем функции и возвращают значение. В языке dbPager определены следующие функции:
+A number of functions are available for use in expressions. Functions take arguments, listed in parentheses after the function name, and return a value. The following functions are defined in the dbPager language:
 
-| Функция | Описание |
+| Function | Description |
 |---|---|
-| `byte`(`число`) | Возвращает символ с указанным кодом символа. |
-| `concat`(`строка1[,строка2...]`) | Объединяет несколько строк в одну и возвращает её значение. |
-| `len`(`строка`) | Возвращает длину строки в символах. |
-| `pos`(`подстрока,строка`) | Производит поиск подстроки в строке символов. Возвращает номер позиции нахождения первого входа подстроки, если подстрока была найдена, или 0, если подстрока не была найдена. |
-| `encode_base64`(`строка`) | Возвращает строку, закодированную алгоритмом base64. |
-| `decode_base64`(`строка`) | Возвращает строку, раскодированную из base64-закодированной строки. |
-| `md5`(`строка`) | Возвращает хэш строки, полученный по алгоритму MD5. |
-| `uuid`() | Возвращает строку, содержащую уникальное значение. |
-| `encode_url`(`строка`) | Возвращает строку, закодированную алгоритмом кодирования URL, определенному в RFC 1738 (пробел кодируется символом "+"). |
-| `decode_url`(`строка`) | Возвращает строку, разкодированную алгоритмом кодирования URL, определенному в RFC 1738 (пробел кодируется символом "+"). |
+| `byte`(`число`) | Returns the character with the specified character code. |
+| `concat`(`строка1[,строка2...]`) | Combines several strings into one and returns its value. |
+| `len`(`строка`) | Returns the length of the string in characters. |
+| `pos`(`подстрока,строка`) | Searches for a substring in a string of characters. Returns the position number of the first occurrence of the substring if the substring was found, or 0 if the substring was not found. |
+| `encode_base64`(`строка`) | Returns the string encoded with the base64 algorithm. |
+| `decode_base64`(`строка`) | Returns the string decoded from a base64-encoded string. |
+| `md5`(`строка`) | Returns the hash of the string obtained with the MD5 algorithm. |
+| `uuid`() | Returns a string containing a unique value. |
+| `encode_url`(`строка`) | Returns the string encoded with the URL encoding algorithm defined in RFC 1738 (a space is encoded with the "+" character). |
+| `decode_url`(`строка`) | Returns the string decoded with the URL encoding algorithm defined in RFC 1738 (a space is encoded with the "+" character). |

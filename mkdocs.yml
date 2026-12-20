@@ -1,0 +1,82 @@
+# MkDocs site configuration for dbPager Server documentation.
+# Source docs live in docs/ (English-only; the legacy Russian XML guide
+# under doc/guide is kept for the offline `make install` build).
+#
+# Theme: the built-in ReadTheDocs theme (classic readthedocs.io look),
+# with a wide content column override in docs/stylesheets/extra.css.
+
+site_name: dbPager Server
+site_description: Documentation for the dbPager Server - an XML-based HTML templating engine and programming language.
+site_url: https://wolfsoft.github.io/dbpager/
+repo_url: https://github.com/wolfsoft/dbpager
+repo_name: wolfsoft/dbpager
+edit_uri: edit/master/docs/
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: readthedocs
+  highlightjs: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - toc:
+      permalink: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.keys
+  - pymdownx.snippets
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: index.md
+  - About:
+      - about/about.md
+      - about/conventions.md
+      - about/terms.md
+  - Language Guide:
+      - users-guide/overview.md
+      - users-guide/variables.md
+      - users-guide/control-flow.md
+      - users-guide/subroutines.md
+      - users-guide/exceptions.md
+      - users-guide/string-ops.md
+      - users-guide/xml-data.md
+      - users-guide/system.md
+      - users-guide/database.md
+      - users-guide/custom-tags.md
+      - users-guide/url.md
+      - users-guide/case.md
+      - users-guide/summary.md
+      - users-guide/index.md
+  - Programmer's Guide:
+      - programmers-guide/overview.md
+      - programmers-guide/build.md
+      - programmers-guide/deploy.md
+      - programmers-guide/modules.md
+  - Library:
+      - library/overview.md
+      - library/operators.md
+      - library/lists.md
+      - library/index.md
+  - Modules:
+      - modules/overview.md
+      - modules/mod-bdb.md
+      - modules/mod-odbc.md
+  - System Administrator's Guide:
+      - sysadmin-guide/about.md
+      - sysadmin-guide/setup.md
+      - sysadmin-guide/configure.md
+      - sysadmin-guide/config-other.md
+      - sysadmin-guide/admin.md
+      - sysadmin-guide/cluster.md
+  - Release Notes:
+      - release-notes/about.md

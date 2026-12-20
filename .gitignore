@@ -30,3 +30,11 @@
 *.exe
 *.out
 *.app
+
+# MkDocs docs build output
+site/
+__pycache__/
+*.pyc
+
+# Intermediate Russian docs kept as the RU->EN translation source.
+.ru-docs/

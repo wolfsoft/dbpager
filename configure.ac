@@ -68,8 +68,9 @@ AM_GNU_GETTEXT_VERSION([0.18])
 
 # check for programs
 AC_ISC_POSIX
+# C++17 is required: libpqxx 7.x (Debian trixie) uses C++17 features
 AC_PROG_CXX
-AX_CXX_COMPILE_STDCXX_11([noext],[optional])
+AX_CXX_COMPILE_STDCXX_17([noext],[mandatory])
 AC_PROG_SED
 LT_PROG_RC
 
@@ -388,7 +389,7 @@ PKG_CHECK_MODULES(libpcrecpp, [libpcrecpp >= 8.0])
 # but debian buster have only 7.74 in backports
 PKG_CHECK_MODULES(libcurl, [libcurl >= 7.71])
 
-PKG_CHECK_MODULES(libpqxx, [libpqxx >= 6.0],
+PKG_CHECK_MODULES(libpqxx, [libpqxx >= 7.0],
 [
 	if test "$use_pgsql" != "no"; then
 		AC_DEFINE([HAVE_LIBPQXX], [1], [enable libpqxx usage])

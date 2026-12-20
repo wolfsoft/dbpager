@@ -16,7 +16,7 @@ libmod_session_jwt_la_LIBADD = \
 
 AM_CXXFLAGS += \
 	-I../../libdbpager/include \
-	-I../../../vendor/jwt-cpp/include \
+	-I$(top_srcdir)/vendor/jwt-cpp/include \
 	@libdclbase_CFLAGS@ \
 	@jsoncpp_CFLAGS@
 

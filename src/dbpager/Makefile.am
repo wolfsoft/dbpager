@@ -6,7 +6,7 @@ noinst_LTLIBRARIES = libdbpcore.la
 libdbpcore_la_LDFLAGS = -static -no-undefined
 libdbpcore_la_CPPFLAGS = \
 	-fPIC \
-	-I../mimetic \
+	-I$(top_srcdir)/src/mimetic \
 	@libdclbase_CFLAGS@ \
 	@libdclnet_CFLAGS@ \
 	@libxml2_CFLAGS@ \
@@ -101,7 +101,7 @@ endif
 # FastCGI server
 if WITH_FCGI
 bin_PROGRAMS += dbpagerd
-dbpagerd_CPPFLAGS = -I../fcgi-2.4.1-SNAP-0910052249/include
+dbpagerd_CPPFLAGS = -I$(top_srcdir)/src/fcgi-2.4.1-SNAP-0910052249/include
 dbpagerd_LDADD = libdbpcore.la \
 	../fcgi-2.4.1-SNAP-0910052249/libfcgi/libfcgi.la
 dbpagerd_SOURCES = application/dbpagerd.cpp

@@ -74,23 +74,23 @@ void tag_query::execute(context &ctx, std::ostream &out,
 
 		conn->unprepare(self_ptr);
 		conn->prepare(self_ptr, statement);
-		pqxx::prepare::invocation q = work->prepared(self_ptr);
+		pqxx::params q;
 		strings passed_params = tokenize()(get_parameter(ctx, "parameters"));
 		strings::const_iterator j = passed_params.begin();
 		for (strings::const_iterator i = params.begin(); i != params.end(); ++i) {
 			if (i->empty()) {
-				q(*j);
+				q.append(*j);
 				++j;
 			} else {
 				string value = ctx.get_value(*i);
 				if (value.empty())
-					q();
+					q.append();
 				else
-					q(value);
+					q.append(value);
 			}
 		}
 
-		r = q.exec();
+		r = work->exec(pqxx::prepped{self_ptr}, q);
 
 		if (need_to_free) {
 			work->commit();

@@ -37,7 +37,7 @@ public:
 
 class redis_connection {
 public:
-	redis_connection(): c(NULL), configured(false) { }
+	redis_connection(): c(nullptr), configured(false) { }
 
 	virtual ~redis_connection() {
 		if (c) redisFree(c);
@@ -58,7 +58,7 @@ public:
 			std::string host = dbp::trim()(hp[0]);
 
 			c = redisConnect(host.c_str(), p);
-			if (c == NULL || c->err) {
+			if (c == nullptr || c->err) {
 				throw redis_exception(std::string(c->errstr));
 			}
 
@@ -90,7 +90,7 @@ public:
 
 	void reset() {
 		if (c) redisFree(c);
-		c = NULL;
+		c = nullptr;
 		configured = false;
 	}
 

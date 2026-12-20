@@ -44,8 +44,8 @@ void tag_transaction::execute(context &ctx, std::ostream &out,
 
 	sqlite3 *conn = (sqlite3*)from_string<void*>(db_ptr);
 
-	char *err_msg = NULL;
-	if (sqlite3_exec(conn, "BEGIN", NULL, NULL, &err_msg) != SQLITE_OK) {
+	char *err_msg = nullptr;
+	if (sqlite3_exec(conn, "BEGIN", nullptr, nullptr, &err_msg) != SQLITE_OK) {
 		string err_msg_str(err_msg);
 		sqlite3_free(err_msg);
 		throw tag_transaction_exception(err_msg_str);
@@ -53,13 +53,13 @@ void tag_transaction::execute(context &ctx, std::ostream &out,
 
 	try {
 		tag_impl::execute(ctx, out, caller);
-		if (sqlite3_exec(conn, "COMMIT", NULL, NULL, &err_msg) != SQLITE_OK) {
+		if (sqlite3_exec(conn, "COMMIT", nullptr, nullptr, &err_msg) != SQLITE_OK) {
 			string err_msg_str(err_msg);
 			sqlite3_free(err_msg);
 			throw tag_transaction_exception(err_msg_str);
 		}
 	} catch (...) {
-		if (sqlite3_exec(conn, "ROLLBACK", NULL, NULL, &err_msg) != SQLITE_OK) {
+		if (sqlite3_exec(conn, "ROLLBACK", nullptr, nullptr, &err_msg) != SQLITE_OK) {
 			string err_msg_str(err_msg);
 			sqlite3_free(err_msg);
 			throw tag_transaction_exception(err_msg_str);

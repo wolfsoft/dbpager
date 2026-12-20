@@ -48,7 +48,7 @@ void tag_call::execute(context &ctx, std::ostream &out, const tag *caller) const
 			}
 		}
 
-		tag* t = NULL;
+		tag* t = nullptr;
 		tag *p = parent;
 		while (p && !(t = p->get_child("@" + name))) {
 			p = p->get_parent();

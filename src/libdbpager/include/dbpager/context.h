@@ -44,7 +44,7 @@ public:
 class context {
 public:
 	typedef std::unordered_map<std::string, std::string> variables;
-	context(context *parent = NULL): _parent(parent), _services(NULL) {
+	context(context *parent = nullptr): _parent(parent), _services(nullptr) {
 		enter();
 	}
 	virtual ~context();
@@ -78,28 +78,28 @@ protected:
 
 class local_context: public context {
 public:
-	local_context(context *parent = NULL): context(parent) {
+	local_context(context *parent = nullptr): context(parent) {
 		_type = "local";
 	};
 };
 
 class global_context: public context {
 public:
-	global_context(context *parent = NULL): context(parent) {
+	global_context(context *parent = nullptr): context(parent) {
 		_type = "global";
 	};
 };
 
 class user_context: public context {
 public:
-	user_context(context *parent = NULL): context(parent) {
+	user_context(context *parent = nullptr): context(parent) {
 		_type = "user";
 	};
 };
 
 class system_context: public context {
 public:
-	system_context(context *parent = NULL): context(parent) {
+	system_context(context *parent = nullptr): context(parent) {
 		_type = "system";
 	};
 };

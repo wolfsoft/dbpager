@@ -39,7 +39,7 @@ void tag_tag::add_parameter(const std::string &p_name, tag *p_value) {
 	// setting up custom tag name
 	if (p_name == "name") {
 		ostringstream s;
-		context ctx(NULL);
+		context ctx(nullptr);
 		p_value->execute(ctx, s, this);
 		name = "@" + s.str();
 	}

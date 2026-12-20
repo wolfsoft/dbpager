@@ -29,7 +29,7 @@ public:
 			tag *e = new tag_impl();
 			e->set_text("teST");
 			f.add_parameter("arg1", e);
-			f.execute(ctx, s, NULL);
+			f.execute(ctx, s, nullptr);
 			if (s.str() == string("4"))
 				tests--;
 			else
@@ -39,7 +39,7 @@ public:
 		try {
 			ostringstream s;
 			function_length f;
-			f.execute(ctx, s, NULL);
+			f.execute(ctx, s, nullptr);
 			cerr << "test #2 failed" << endl;
 		}
 		catch (...) {
@@ -55,7 +55,7 @@ public:
 			tag *e2 = new tag_impl();
 			e2->set_text("teST2");
 			f.add_parameter("arg2", e2);
-			f.execute(ctx, s, NULL);
+			f.execute(ctx, s, nullptr);
 			cerr << "test #3 failed" << endl;
 		}
 		catch (...) {
@@ -68,7 +68,7 @@ public:
 			tag *e = new tag_impl();
 			e->set_text("");
 			f.add_parameter("arg1", e);
-			f.execute(ctx, s, NULL);
+			f.execute(ctx, s, nullptr);
 			if (s.str() == string("0"))
 				tests--;
 			else

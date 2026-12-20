@@ -80,7 +80,7 @@ public:
 				return *this;
 			Dbt dkey = Dbt((void*)(key.c_str()), key.length());
 			dkey.set_flags(DB_DBT_MALLOC);
-			Dbt data(NULL, 0);
+			Dbt data(nullptr, 0);
 			data.set_flags(DB_DBT_MALLOC);
 			ret = cursorp->get(&dkey, &data, DB_NEXT);
 			if (ret == 0) {
@@ -123,14 +123,14 @@ public:
 		int ret;
 		std::string key;
 		std::pair<std::string, std::string> rslt;
-		iterator(Db &database): db(database), cursorp(NULL),
+		iterator(Db &database): db(database), cursorp(nullptr),
 		  ret(DB_NOTFOUND) { }
 		iterator(Db &database, const std::string &search_key):
-		  db(database), cursorp(NULL), ret(DB_NOTFOUND), key(search_key) {
-			db.cursor(NULL, &cursorp, 0);
+		  db(database), cursorp(nullptr), ret(DB_NOTFOUND), key(search_key) {
+			db.cursor(nullptr, &cursorp, 0);
 			Dbt dkey = Dbt((void*)(key.c_str()), key.length());
 			dkey.set_flags(DB_DBT_MALLOC);
-			Dbt data(NULL, 0);
+			Dbt data(nullptr, 0);
 			data.set_flags(DB_DBT_MALLOC);
 			ret = cursorp->get(&dkey, &data, DB_SET_RANGE);
 			if (ret == 0) {

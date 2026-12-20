@@ -49,7 +49,7 @@ using namespace dbp;
 class dbpagerd {
 public:
 	dbpagerd():
-	  app(daemon_application::instance()), socket(0), dbpager(NULL) {
+	  app(daemon_application::instance()), socket(0), dbpager(nullptr) {
 	  	_config_file = filefs().get_system_config_dir() + config_file;
 		// Setup application properties
 		app.set_name(app_name);

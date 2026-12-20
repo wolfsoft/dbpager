@@ -45,7 +45,7 @@ void tag_query::execute(context &ctx, std::ostream &out,
 			"context")) % id).str());
 	}
 	redis_connection *conn = (redis_connection*)from_string<void*>(db_ptr);
-	redisReply *reply = NULL;
+	redisReply *reply = nullptr;
 
 	ctx.enter();
 	try {

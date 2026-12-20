@@ -140,7 +140,7 @@ void tag_factory::register_tag(const std::string &namespace_uri,
 
 tag* tag_factory::create(const std::string &namespace_uri,
   const std::string &namespace_prefix, const std::string &object) {
-	tag *t = NULL;
+	tag *t = nullptr;
 	// search in the builtin tags
 	if (_factories.find(namespace_uri) != _factories.end()) {
 		if (_factories[namespace_uri].is_registered(object)) {

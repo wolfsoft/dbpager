@@ -49,7 +49,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "search") == 0)
 		return new tag_search();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

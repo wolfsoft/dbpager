@@ -64,7 +64,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "param") == 0)
 		return new mongodb::tag_param();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

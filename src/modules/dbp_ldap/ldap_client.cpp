@@ -42,15 +42,15 @@ ldap_connection::ldap_connection(const std::string& url) {
 }
 
 ldap_connection::~ldap_connection() {
-	if (_ldap != NULL) {
-		ldap_unbind_ext_s(_ldap, NULL, NULL);
+	if (_ldap != nullptr) {
+		ldap_unbind_ext_s(_ldap, nullptr, nullptr);
 	}
 }
 
 void ldap_connection::bind(const std::string& dn, const std::string& password) {
 	int rc;
 	if (dn.empty() && password.empty()) {
-		rc = ldap_sasl_bind_s(_ldap, NULL, LDAP_SASL_SIMPLE, NULL, NULL, NULL, NULL);
+		rc = ldap_sasl_bind_s(_ldap, nullptr, LDAP_SASL_SIMPLE, nullptr, nullptr, nullptr, nullptr);
 		if (rc != LDAP_SUCCESS) {
 			throw ldap_connection_exception(ldap_err2string(rc));
 		}
@@ -60,7 +60,7 @@ void ldap_connection::bind(const std::string& dn, const std::string& password) {
 	struct berval cred;
 	cred.bv_val = const_cast<char*>(password.c_str());
 	cred.bv_len = password.length();
-	rc = ldap_sasl_bind_s(_ldap, dn.c_str(), LDAP_SASL_SIMPLE, &cred, NULL, NULL, NULL);
+	rc = ldap_sasl_bind_s(_ldap, dn.c_str(), LDAP_SASL_SIMPLE, &cred, nullptr, nullptr, nullptr);
 	if (rc != LDAP_SUCCESS) {
 		throw ldap_connection_exception(ldap_err2string(rc));
 	}
@@ -73,33 +73,33 @@ std::vector<std::map<std::string, std::string>> ldap_connection::search(const st
 	char *dn;
 	int rc;
 
-	rc = ldap_search_ext_s(_ldap, basedn.c_str(), LDAP_SCOPE_SUBTREE, filter.c_str(), NULL, 0, NULL, NULL, NULL, 0, &result);
+	rc = ldap_search_ext_s(_ldap, basedn.c_str(), LDAP_SCOPE_SUBTREE, filter.c_str(), nullptr, 0, nullptr, nullptr, nullptr, 0, &result);
 	if (rc != LDAP_SUCCESS) {
 		throw ldap_connection_exception(ldap_err2string(rc));
 	}
 
-	for (entry = ldap_first_entry(_ldap, result); entry != NULL; entry = ldap_next_entry(_ldap, entry)) {
+	for (entry = ldap_first_entry(_ldap, result); entry != nullptr; entry = ldap_next_entry(_ldap, entry)) {
 		std::map<std::string, std::string> item;
 
 		dn = ldap_get_dn(_ldap, entry);
-		if (dn != NULL) {
+		if (dn != nullptr) {
 			item["dn"] = std::string(dn);
 			ldap_memfree(dn);
 		}
 
 		BerElement *ber = nullptr;
 		char *attribute = nullptr;
-		for (attribute = ldap_first_attribute(_ldap, entry, &ber); attribute != NULL; attribute = ldap_next_attribute(_ldap, entry, ber)) {
+		for (attribute = ldap_first_attribute(_ldap, entry, &ber); attribute != nullptr; attribute = ldap_next_attribute(_ldap, entry, ber)) {
 			struct berval **vals = ldap_get_values_len(_ldap, entry, attribute);
-			if (vals != NULL) {
-				for (int i = 0; vals[i] != NULL; i++) {
+			if (vals != nullptr) {
+				for (int i = 0; vals[i] != nullptr; i++) {
 					item[attribute] = std::string(vals[i]->bv_val, vals[i]->bv_len);
 				}
 				ldap_value_free_len(vals);
 			}
 			ldap_memfree(attribute);
 		}
-		if (ber != NULL) {
+		if (ber != nullptr) {
 			ber_free(ber, 0);
 		}
 

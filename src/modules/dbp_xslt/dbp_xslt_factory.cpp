@@ -59,7 +59,7 @@ disposable* create_object(const char *object_name) {
 	else if (strcmp(object_name, "transform-json") == 0)
 		return new tag_transform_json();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

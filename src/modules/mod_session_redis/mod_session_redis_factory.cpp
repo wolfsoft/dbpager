@@ -68,7 +68,7 @@ disposable* create_object(const char *object_name) {
 		redis_factory->set_ttl(ttl);
 		return redis_factory;
 	} else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

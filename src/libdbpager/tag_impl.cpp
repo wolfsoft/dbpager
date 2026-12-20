@@ -93,7 +93,7 @@ tag* tag_impl::get_child(const std::string &name) const {
 	for (childrens::const_iterator i = childs.begin(); i != childs.end(); ++i)
 		if ((*i)->get_name() == name)
 			return *i;
-	return NULL;
+	return nullptr;
 }
 
 void tag_impl::move_childs_to(tag *dest) {

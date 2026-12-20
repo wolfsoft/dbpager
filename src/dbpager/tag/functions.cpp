@@ -274,7 +274,7 @@ void function_lower::execute(context &ctx, std::ostream &out, const tag*) const 
 
 function_rnd::function_rnd(const std::string &tag_name):
   tag_impl(tag_name) {
-	srand(time(NULL));
+	srand(time(nullptr));
 }
 
 void function_rnd::execute(context &ctx, std::ostream &out, const tag*) const {
@@ -317,7 +317,7 @@ void function_date_fmt::execute(context &ctx, std::ostream &out, const tag*) con
 }
 
 void function_now::execute(context &ctx, std::ostream &out, const tag*) const {
-	out << (int)time(NULL);
+	out << (int)time(nullptr);
 }
 
 void function_env::execute(context &ctx, std::ostream &out, const tag*) const {

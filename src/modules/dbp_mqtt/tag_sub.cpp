@@ -53,7 +53,7 @@ void tag_sub::execute(context &ctx, std::ostream &out,
 		throw tag_sub_exception(_("MQTT connection is not established yet"));
 	MQTT_NS::mosquittopp *conn = (MQTT_NS::mosquittopp*)from_string<void*>(m_ptr);
 
-	if (conn->subscribe(NULL, topic.c_str(), from_string<int>(qos)) != MOSQ_ERR_SUCCESS)
+	if (conn->subscribe(nullptr, topic.c_str(), from_string<int>(qos)) != MOSQ_ERR_SUCCESS)
 		throw tag_sub_exception(_("Can't subscribe to MQTT topic"));
 }
 

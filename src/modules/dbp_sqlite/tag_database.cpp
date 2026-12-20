@@ -35,21 +35,21 @@ using namespace dbp;
 
 class sqlite_connection {
 public:
-	sqlite_connection(): ppDb(NULL) { }
+	sqlite_connection(): ppDb(nullptr) { }
 
 	virtual ~sqlite_connection() {
-		if (ppDb != NULL)
+		if (ppDb != nullptr)
 			sqlite3_close_v2(ppDb);
 	}
 
 	bool is_open() {
-		return (ppDb != NULL);
+		return (ppDb != nullptr);
 	}
 
 	void open(const std::string &dsn) {
 		if (int code = sqlite3_open_v2(dsn.c_str(), &ppDb,
 		  SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
-		  NULL) != SQLITE_OK) {
+		  nullptr) != SQLITE_OK) {
 			throw tag_database_exception(string(sqlite3_errstr(code)));
 		}
 	}

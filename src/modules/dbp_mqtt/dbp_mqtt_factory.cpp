@@ -79,7 +79,7 @@ disposable* create_object(const char *object_name) {
 	if (strcmp(object_name, "sub") == 0)
 		return new tag_sub();
 	else
-		return NULL;
+		return nullptr;
 };
 
 void destroy_object(disposable *object) {

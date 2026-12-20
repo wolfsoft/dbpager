@@ -1,6 +1,9 @@
 # MkDocs site configuration for dbPager Server documentation.
 # Source docs live in docs/ (English-only; the legacy Russian XML guide
 # under doc/guide is kept for the offline `make install` build).
+#
+# Theme: the built-in ReadTheDocs theme (classic readthedocs.io look),
+# with a wide content column override in docs/stylesheets/extra.css.
 
 site_name: dbPager Server
 site_description: Documentation for the dbPager Server - an XML-based HTML templating engine and programming language.
@@ -13,28 +16,8 @@ docs_dir: docs
 site_dir: site
 
 theme:
-  name: material
-  language: en
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.top
-    - navigation.indexes
-    - search.suggest
-    - search.highlight
-    - search.share
-    - content.code.copy
-  palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
+  name: readthedocs
+  highlightjs: true
 
 markdown_extensions:
   - admonition

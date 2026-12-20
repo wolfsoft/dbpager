@@ -1,28 +1,28 @@
 ---
-title: "Типографские соглашения"
-description: "Для того, чтобы помочь вам взять из текста большее и помочь вам лучше ориентироваться в руководстве, в нем используется ряд специальных соглашений в выделении особых мест в тексте. В этом разделе рассматриваются все типографские соглашения, принятые во всем руководстве."
+title: "Typographic conventions"
+description: "To help you get more out of the text and navigate the guide more easily, a number of special conventions are used to highlight particular parts of it. This section describes all the typographic conventions used throughout the guide."
 ---
 
-> Для того, чтобы помочь вам взять из текста большее и помочь вам лучше ориентироваться в руководстве, в нем используется ряд специальных соглашений в выделении особых мест в тексте. В этом разделе рассматриваются все типографские соглашения, принятые во всем руководстве.
+> To help you get more out of the text and navigate the guide more easily, a number of special conventions are used to highlight particular parts of it. This section describes all the typographic conventions used throughout the guide.
 
-## Форматирование текста {#formatting}
+## Text formatting {#formatting}
 
-В нижеследующей таблице приведены все примеры форматирования текста, используемого в этом руководстве:
+The table below lists all the text-formatting examples used in this guide:
 
-| Пример форматирования | Значение |
+| Formatting example | Meaning |
 |---|---|
-| `термин` | Определения и вновь вводимые термины |
-| `команда` | Команды |
-| `название` | Названия |
-| параметр=`значение` | Параметры функций |
+| `термин` | Definitions and newly introduced terms |
+| `команда` | Commands |
+| `название` | Names |
+| параметр=`значение` | Function parameters |
 
-## Выделение блоками {#blocks}
+## Highlighting with blocks {#blocks}
 
-Рабочие примеры - те, которые вы можете попробовать выполнить самостоятельно, выделяются блоками примеров, такими, как этот:
+Worked examples — the ones you can try out yourself — are highlighted with example blocks, such as this one:
 
-!!! example "Демонстрационный пример"
+!!! example "Demonstration example"
     Input:
-    Этот раздел содержит исходный программный код
+    This section contains the source code
     ```
     <?xml version="1.0" encoding="UTF-8" ?>
     <dbp:module version="1.0"
@@ -32,31 +32,31 @@ description: "Для того, чтобы помочь вам взять из т
 
     ```
     Output:
-    Этот раздел содержит результат исполнения приведенного программного кода
+    This section contains the result of running the code shown above
     ```
     <HTML>
     </HTML>
 
     ```
 
-Произвольные секции программного кода заключаются в блоки, такие, как этот:
+Arbitrary sections of program code are enclosed in blocks, such as this one:
 
 ```
 <?xml version="1.0" encoding="UTF-8" ?>
    
 ```
 
-Полезные советы выделяются специальным блоком, таким, как этот:
+Useful tips are highlighted with a special block, such as this one:
 
 !!! tip "Tip"
-    Обращайте внимание на текст, выделенный блоками!
+    Pay attention to text highlighted with blocks!
 
-Замечания, исключения из правил, выделяются специальным блоком, таким, как этот:
+Remarks and exceptions to the rules are highlighted with a special block, such as this one:
 
 !!! note "Note"
-    Обращайте внимание на замечания, выделенные блоками!
+    Pay attention to remarks highlighted with blocks!
 
-Важные замечания, предупреждения, выделяются специальным блоком, таким, как этот:
+Important remarks and warnings are highlighted with a special block, such as this one:
 
 !!! caution "Caution"
-    Такие блоки содержат важную информацию, которую нельзя забывать, которая непосредственно относится к окружающему тексту.
+    Such blocks contain important information that must not be forgotten and that relates directly to the surrounding text.

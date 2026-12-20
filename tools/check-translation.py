@@ -58,13 +58,19 @@ def compare_pair(ru_path, en_path):
         else:
             problems.append(f"fenced block count differs (RU={len(ru_f)}, EN={len(en_f)})")
 
-    if ru_i != en_i:
-        for idx, (a, b) in enumerate(zip(ru_i, en_i)):
-            if a != b:
-                problems.append(f"inline code #{idx} differs: {a!r} != {b!r}")
-                break
-        else:
-            problems.append(f"inline code count differs (RU={len(ru_i)}, EN={len(en_i)})")
+    # Inline code spans are compared as a multiset (order-independent). During
+    # translation, prose reflow can reorder or add a span; what must never
+    # change is the *set* of code spans present. Fenced blocks above are still
+    # compared strictly in order.
+    from collections import Counter
+    ru_counts, en_counts = Counter(ru_i), Counter(en_i)
+    if ru_counts != en_counts:
+        missing = ru_counts - en_counts
+        extra = en_counts - ru_counts
+        if missing:
+            problems.append(f"inline code missing in EN: {dict(missing)}")
+        if extra:
+            problems.append(f"inline code added/changed in EN: {dict(extra)}")
 
     return problems
 

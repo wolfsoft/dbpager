@@ -1,25 +1,25 @@
 ---
-title: "Взаимодействие с системой"
-description: "Этот раздел посвящён обзору способов взаимодействия с операционной системой — операций с файловой системой и вызовом внешних программ."
+title: "Interacting with the system"
+description: "This section covers the ways to interact with the operating system — file-system operations and calling external programs."
 ---
 
-> Этот раздел посвящён обзору способов взаимодействия с операционной системой — операций с файловой системой и вызовом внешних программ.
+> This section covers the ways to interact with the operating system — file-system operations and calling external programs.
 
-## Операции с файловой системой {#file-operations}
+## File-system operations {#file-operations}
 
-### Чтение данных из файла
+### Reading data from a file
 
-### Запись данных в файл
+### Writing data to a file
 
-### Перечисление содержимого каталога
+### Listing directory contents
 
-### Удаление файла/каталога
+### Deleting a file/directory
 
-### Переименование файла/каталога
+### Renaming a file/directory
 
-## Вызов внешних программ {#call-external}
+## Calling external programs {#call-external}
 
-Для вызова внешней программы (запуска системного процесса) используется тег `dbp:system`:
+To call an external program (start a system process), the `dbp:system` tag is used:
 
 ```
 <dbp:system href="путь к исполняемому файлу" [parameters="параметры"]>
@@ -27,9 +27,9 @@ description: "Этот раздел посвящён обзору способо
 </dbp:system>
 ```
 
-Обязательный параметр `href` должен содержать имя исполняемого файла, например `C:\WINDOWS\cmd.exe` (Windows) или `/usr/bin/mail` (Unix). Если полный путь к файлу не указан, производится поиск исполняемого файла в соответствии с правилами, принятыми в целевой операционной системе: в каталоге, откуда было запущено приложение, в каталоге dbPager, в системных каталогах (Windows), в каталогах, перечисленных в переменной окружения `PATH`.
+The required `href` parameter must contain the name of the executable file, for example `C:\WINDOWS\cmd.exe` (Windows) or `/usr/bin/mail` (Unix). If the full path to the file is not specified, the executable file is searched according to the rules adopted by the target operating system: in the directory from which the application was started, in the dbPager directory, in the system directories (Windows), and in the directories listed in the `PATH` environment variable.
 
-Необязательный параметр `parameters` может содержать параметры командной строки, передаваемые исполняемому файлу. В случае, если параметров — несколько, они должны быть разделены пробелом. В случае, если какой-либо из параметров содержит пробел, он должен быть заключён в двойные кавычки, например:
+The optional `parameters` parameter may contain command-line arguments passed to the executable file. If there are several parameters, they must be separated by a space. If any of the parameters contains a space, it must be enclosed in double quotes, for example:
 
 ```
 <dbp:system href="cmd.exe" parameters='/C echo "hello, world!"'>
@@ -37,7 +37,7 @@ description: "Этот раздел посвящён обзору способо
 </dbp:system>
 ```
 
-В случае, если исполняемый файл является скриптом:
+If the executable file is a script:
 
-- В ОС Windows в качестве имени исполняемого файла необходимо указать имя файла интерпретатора — `cmd.exe`, а путь к скрипту указывать в параметрах в виде `/C <путь к .bat файлу>`.
-- В POSIX-совместимых ОС (Linux, BSD) необходимо, чтобы файл скрипта в первой строке содержал путь к интерпретатору, например `#!/usr/bin/perl` — в таком случае скрипт можно использовать в качестве исполняемого файла.
+- On Windows, the name of the interpreter file must be specified as the executable file name — `cmd.exe` — and the path to the script must be given in the parameters as `/C <путь к .bat файлу>` (where the placeholder means the path to the .bat file).
+- On POSIX-compatible systems (Linux, BSD), the script file must contain the path to the interpreter on its first line, for example `#!/usr/bin/perl` — in that case the script can be used as the executable file.

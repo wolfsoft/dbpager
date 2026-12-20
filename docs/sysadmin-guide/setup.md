@@ -1,11 +1,14 @@
 ---
-title: "Установка dbPager Server"
+title: "Installing dbPager Server"
 ---
 
-## Системные требования {#system_requirements}
+## System requirements {#system_requirements}
 
-## Установка на Microsoft Windows {#setup_windows}
+## Installing on Microsoft Windows {#setup_windows}
 
-## Установка на GNU/Linux {#setup_linux}
+## Installing on GNU/Linux {#setup_linux}
 
-## Установка из исходного кода {#setup_compilation}
+## Installing from source {#setup_compilation}
+
+!!! warning "Section under development"
+    These sections are under development.

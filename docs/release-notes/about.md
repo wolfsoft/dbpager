@@ -1,20 +1,25 @@
 ---
-title: "О программе dbPager Server"
-description: "В этом разделе Вы найдете информацию об идеях, положенных в основу dbPager Server, о принципах работы программы, об отличиях языка разметки dbPager от других языков, используемых для генерации web-страниц и о том, как и в каких случаях можно использовать dbPager Server."
+title: "About the dbPager Server software"
+description: "This section describes the ideas behind dbPager Server, how the program works, how the dbPager markup language differs from other languages used to generate web pages, and how and when dbPager Server can be used."
 ---
 
-> В этом разделе Вы найдете информацию об идеях, положенных в основу dbPager Server, о принципах работы программы, об отличиях языка разметки dbPager от других языков, используемых для генерации web-страниц и о том, как и в каких случаях можно использовать dbPager Server.
+> This section describes the ideas behind dbPager Server, how the program works, how the dbPager markup language differs from other languages used to generate web pages, and how and when dbPager Server can be used.
 
-## Что такое dbPager Server {#what}
+## What is dbPager Server? {#what}
 
-dbPager Server - это программа, выполняющаяся в фоновом режиме (сервер).
+dbPager Server is a program that runs in the background (a server).
 
-## Цель создания dbPager Server {#mission}
+## The purpose of dbPager Server {#mission}
 
+!!! warning "Section under development"
+    This section is under development.
 
+## How dbPager Server differs from other markup-language processors {#difference}
 
-## Отличия dbPager Server от прочих процессоров языков разметки {#difference}
+!!! warning "Section under development"
+    This section is under development.
 
+## Where to use dbPager Server {#where}
 
-
-## Где использовать dbPager Server {#where}
+!!! warning "Section under development"
+    This section is under development.

@@ -1,38 +1,35 @@
 ---
-title: "Алфавитный и функциональный указатель"
-description: "Указатель предоставляет ссылки на описание всех элементов языка."
+title: "Alphabetical and functional index"
+description: "The index provides links to the description of all elements of the language."
 ---
 
-> Указатель предоставляет ссылки на описание всех элементов языка.
+> The index provides links to the description of all elements of the language.
 
-## Алфавитный указатель {#alphabet}
+## Alphabetical index {#alphabet}
 
 **module**
 
-
 **var**
-
 
 **set**
 
+## Functional index {#functional}
 
-## Функциональный указатель {#functional}
-
-- [var, тег](variables/)
-- [set, тег](variables/)
-- [try, тег](exceptions/)
-- [catch, тег](exceptions/)
-- [throw, тег](exceptions/)
-- [tag, тег](custom-tags/)
-- [execute, тег](custom-tags/)
-- [include, тег](custom-tags/)
-- [switch, тег](case/)
-- [case, тег](case/)
-- [regexp, тег](string-ops/)
-- [split, тег](string-ops/)
-- [substr, тег](string-ops/)
-- [database, тег](database/)
-- [transaction, тег](database/)
-- [sql, тег](database/)
-- [read, тег](url/)
-- [write, тег](url/)
+- [var, tag](variables/)
+- [set, tag](variables/)
+- [try, tag](exceptions/)
+- [catch, tag](exceptions/)
+- [throw, tag](exceptions/)
+- [tag, tag](custom-tags/)
+- [execute, tag](custom-tags/)
+- [include, tag](custom-tags/)
+- [switch, tag](case/)
+- [case, tag](case/)
+- [regexp, tag](string-ops/)
+- [split, tag](string-ops/)
+- [substr, tag](string-ops/)
+- [database, tag](database/)
+- [transaction, tag](database/)
+- [sql, tag](database/)
+- [read, tag](url/)
+- [write, tag](url/)

@@ -1,7 +1,6 @@
 ---
-title: "Администрирование dbPager Server"
+title: "Administration"
 ---
 
-## Файл конфигурации {#config_file}
-
-## dbPager Server Console {#console}
+!!! warning "Section under development"
+    This section is under development.

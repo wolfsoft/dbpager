@@ -1,5 +1,8 @@
 ---
-title: "О программном обеспечении dbPager"
+title: "About the dbPager software"
 ---
 
-## Новые возможности версии 3.0 {#new_features}
+## New features in version 3.0 {#new_features}
+
+!!! warning "Section under development"
+    This section is under development.

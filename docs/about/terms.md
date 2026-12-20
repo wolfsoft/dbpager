@@ -1,32 +1,32 @@
 ---
-title: "Термины и определения"
-description: "В этом разделе рассматриваются основные понятия, термины и определения, повсеместно встречающиеся во всем руководстве."
+title: "Terms and definitions"
+description: "This section covers the basic concepts, terms, and definitions encountered throughout the guide."
 ---
 
-> В этом разделе рассматриваются основные понятия, термины и определения, повсеместно встречающиеся во всем руководстве.
+> This section covers the basic concepts, terms, and definitions encountered throughout the guide.
 
-## Глоссарий {#glossary}
+## Glossary {#glossary}
 
-**Контекст**
+**Context**
 
-Пока пусто.
+To be written.
 
-**Корневой тег**
+**Root tag**
 
-Тег с минимальным уровнем вложения, единственный тег, который содержит все содержимое и сам является частью программы. Корневой тег — это первый элемент, который появляется в программе после заголовка.
+The tag with the lowest nesting level; the single tag that contains all the content and is itself part of the program. The root tag is the first element that appears in a program after the header.
 
-**Пространство имен**
+**Namespace**
 
-Пока пусто.
+To be written.
 
-**Среда исполнения dbPager**
+**dbPager runtime environment**
 
-Приложение, исполняющее код на языке dbPager. В настоящее время существует интерпретатор языка dbPager, работающий из командной строки, модуль CGI, ISAPI расширений для web-серверов, модуль для web-сервера Apache и самостоятельный сервер приложений — dbPager Server.
+An application that executes code in the dbPager language. There is currently a dbPager language interpreter that runs from the command line, a CGI module, ISAPI extensions for web servers, a module for the Apache web server, and a standalone application server — dbPager Server.
 
-**Тег**
+**Tag**
 
-То же самое, что и элемент в терминах языка XML. В языке dbPager является основной синтаксической единицей, схожей по функциональности с функцией в других языках программирования.
+The same thing as an element in XML terms. In the dbPager language it is the basic syntactic unit, similar in functionality to a function in other programming languages.
 
-**Язык dbPager**
+**dbPager language**
 
-Язык программирования, основанный на XML для разработки приложений, исполняющихся в среде dbPager.
+An XML-based programming language for developing applications that run in the dbPager environment.

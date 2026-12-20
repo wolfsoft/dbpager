@@ -1,13 +1,13 @@
 ---
-title: "Подпрограммы"
-description: "В этом разделе рассказывается о расширении возможностей языка dbPager путем определения своих собственных тегов и функций, а также о создании библиотек пользовательских функций."
+title: "Subroutines"
+description: "This section describes how to extend the dbPager language by defining your own tags and functions, and how to create libraries of user-defined functions."
 ---
 
-> В этом разделе рассказывается о расширении возможностей языка dbPager путем определения своих собственных тегов и функций, а также о создании библиотек пользовательских функций.
+> This section describes how to extend the dbPager language by defining your own tags and functions, and how to create libraries of user-defined functions.
 
-## Теги, определенные пользователем {#tags}
+## User-defined tags {#tags}
 
-Подобно тому, как язык C или Паскаль помимо встроенных функций позволяют программисту определить свои собственные функции, язык dbPager позволяет определить теги пользователя. Для определения тега пользователя используется тег `<dbp:tag>` с параметром `name`, определяющим имя тега:
+Just as the C or Pascal language, in addition to built-in functions, allows the programmer to define their own functions, the dbPager language allows you to define user tags. To define a user tag, the `<dbp:tag>` tag is used with the `name` parameter, which defines the tag's name:
 
 ```
 <dbp:tag name="имя">
@@ -15,11 +15,11 @@ description: "В этом разделе рассказывается о рас�
 </dbp:tag>
 ```
 
-Тег должен содержать программный код на языке dbPager, подлежащий исполнению при его вызове. Все параметры тега преобразуются в соответствующие переменные.
+The tag must contain dbPager program code to be executed when it is called. All the tag's parameters are converted into the corresponding variables.
 
-### Вызов тега пользователя
+### Calling a user tag
 
-Для вызова тега пользователя следует определять имена тегов в зарезервированном пространстве имён пользователя, `http://dbpager.org.ru/shemas/dbp/3.0/custom`, таким образом:
+To call a user tag, tag names should be defined in the reserved user namespace, `http://dbpager.org.ru/shemas/dbp/3.0/custom`, like this:
 
 ```
 <имя_тега xmlns="http://dbpager.org.ru/shemas/dbp/3.0/custom">
@@ -28,11 +28,11 @@ description: "В этом разделе рассказывается о рас�
    
 ```
 
-На практике удобнее определить какое-либо имя, например `usr` для пространства имён пользователя в теге `module` и использовать теги пользователя с префиксом usr, не указывая каждый раз пространство имён с помощью xmlns, как показано в следующем примере:
+In practice it is more convenient to define some name, for example `usr`, for the user namespace in the `module` tag and use user tags with the usr prefix, without specifying the namespace with xmlns every time, as shown in the following example:
 
-!!! example "Цикл for"
-    Данный пример демонстрирует определение тега `for`, который отсутствует в языке dbPager по причине избыточности, с целью создания цикла. Тег принимает параметры `var`, `from`, `to` и `step`, в которые помещаются имя переменной - счётчика цикла, начальное значение счётчика, конечное значение счетчика и шаг приращения, соответственно. При исполнении тега выполняется прибавление шага к счётчику до тех пор, пока значение счётчика не станет больше заданного конечного значения и на каждой итерации происходит выполнение вложенных тегов.
-    Для организации цикла с помощью определённого пользователем тега for, используется его вызов из пространства имён тегов пользователя, определённого в `<dbp:module>` как `usr`.
+!!! example "The for loop"
+    This example demonstrates defining a `for` tag, which is absent from the dbPager language because it would be redundant, in order to create a loop. The tag takes the parameters `var`, `from`, `to`, and `step`, which hold the name of the loop-counter variable, the counter's initial value, the counter's final value, and the increment step, respectively. When the tag runs, the step is added to the counter until the counter's value exceeds the given final value, and on each iteration the nested tags are executed.
+    To organize a loop using the user-defined for tag, it is called from the user tag namespace defined in `<dbp:module>` as `usr`.
     Input:
     ```
     <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -70,13 +70,13 @@ description: "В этом разделе рассказывается о рас�
 
     ```
 
-## Функции, определенные пользователем {#functions}
+## User-defined functions {#functions}
 
-Подобно тому, как язык C или Паскаль помимо встроенных функций позволяют определить функции пользователя, язык dbPager позволяет определить теги пользователя.
+Just as the C or Pascal language, in addition to built-in functions, allows you to define user functions, the dbPager language allows you to define user tags.
 
-## Библиотека функций пользователя {#library}
+## User function library {#library}
 
-Теги пользователя и функции пользователя удобно помещать в библиотеки.
+User tags and user functions are conveniently placed in libraries.
 
 ```
 <dbp:import href="URL">

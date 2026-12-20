@@ -34,7 +34,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && export LANG=C \
 	&& export CXXFLAGS="-std=c++17 -O2 -pipe" \
 	&& echo "deb http://deb.debian.org/debian trixie-backports main contrib non-free non-free-firmware" >> /etc/apt/sources.list \
 	\
-	&& apt-get update && apt-get -y install gnupg curl git build-essential autoconf automake autopoint libtool autotools-dev xsltproc scons netbase \
+	&& apt-get update && apt-get -y install gnupg curl git build-essential autoconf automake autopoint libtool autotools-dev gettext xsltproc scons netbase \
 	\
 	&& apt-get -y install libssl-dev unixodbc-dev \
 	\

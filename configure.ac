@@ -382,7 +382,7 @@ AM_CONDITIONAL(WITH_BDB, test "$use_bdb" = "yes")
 #fi
 AM_CONDITIONAL(WITH_MONGO, test "$use_mongo" = "yes")
 
-PKG_CHECK_MODULES(libpcrecpp, [libpcrecpp >= 8.0])
+PKG_CHECK_MODULES(libpcre2_8, [libpcre2-8 >= 10.0])
 
 # CURLOPT_CAINFO_BLOB requires 7.77
 # CURLOPT_SSLCERT_BLOB requires 7.71

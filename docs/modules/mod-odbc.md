@@ -1,15 +1,15 @@
 ---
-title: "Модуль dbp_odbc"
-description: "Этот раздел посвящен модулю расширения возможностей языка dbPager средствами доступа к базам данных (СУБД) - dbp_odbc. Эти средства включают функции для выполнения SQL-запросов к базам данных и управления транзакциями. Поддерживаются все базы данных, имеющие ODBC-интерфейс, в том числе PostgreSQL, MySQL, MS SQL, Oracle и другие."
+title: "The dbp_odbc module"
+description: "This section describes the dbPager language extension module dbp_odbc, which provides access to databases (DBMSs). These facilities include functions for executing SQL queries against databases and for managing transactions. All databases having an ODBC interface are supported, including PostgreSQL, MySQL, MS SQL, Oracle, and others."
 ---
 
-> Этот раздел посвящен модулю расширения возможностей языка dbPager средствами доступа к базам данных (СУБД) - dbp_odbc. Эти средства включают функции для выполнения SQL-запросов к базам данных и управления транзакциями. Поддерживаются все базы данных, имеющие ODBC-интерфейс, в том числе PostgreSQL, MySQL, MS SQL, Oracle и другие.
+> This section describes the dbPager language extension module dbp_odbc, which provides access to databases (DBMSs). These facilities include functions for executing SQL queries against databases and for managing transactions. All databases having an ODBC interface are supported, including PostgreSQL, MySQL, MS SQL, Oracle, and others.
 
-## Введение {#overview}
+## Introduction {#overview}
 
-Модуль `dbp_odbc` после его установки и регистрации в системе предоставляет в распоряжение разработчика несколько тегов для работы с СУБД посредством подсистемы ODBC. Эти теги регистрируются в пространстве имен `http://dbpager.org.ru/schemas/dbp/3.0/odbc`.
+The `dbp_odbc` module, after being installed and registered in the system, provides the developer with several tags for working with DBMSs via the ODBC subsystem. These tags are registered in the `http://dbpager.org.ru/schemas/dbp/3.0/odbc` namespace.
 
-Для их использования в программе удобно определить псевдоним для этого пространства имен в самом начале программы, после чего можно использовать теги модуля с префиксом этого псевдонима, например:
+To use them in a program, it is convenient to define an alias for this namespace at the very beginning of the program, after which you can use the module's tags with the prefix of this alias, for example:
 
 ```
 <?xml version="1.0" encoding="ISO-8859-1" ?>
@@ -28,28 +28,28 @@ description: "Этот раздел посвящен модулю расшире
 </dbp:module>
 ```
 
-В дальнейшем, при описании тегов модуля, мы будем подразумевать, что псевдоним пространства имен определен как `odbc.`
+Hereafter, when describing the module's tags, we will assume that the namespace alias is defined as `odbc.`.
 
-Работа с базой данных сводится к инициализации соединения с БД, выполнению SQL-запросов в контексте созданного соединения и в управлении транзакциями при необходимости, что подробно будет рассмотрено далее.
+Working with a database comes down to initializing a connection to the database, executing SQL queries in the context of the created connection, and managing transactions when necessary, which is considered in detail below.
 
-## Инициализация соединения с СУБД {#database}
+## Initializing a connection to the DBMS {#database}
 
-Для инициализации соединения (подключения) к базе данных используется тег `odbc:database`:
+To initialize a connection to the database, the `odbc:database` tag is used:
 
 ```
 <odbc:database dsn="имя" [id="имя"] [user="имя пользователя"] [password="пароль"]>
 ```
 
-Обязательный параметр `dsn` (Data Source Name) определяет имя источника данных, определенное в ODBC-подсистеме вашей операционной системы. В зависимости от типа ODBC-подсистемы (unixODBC, iODBC, Windows ODBC), имя источника данных может задаваться по-разному: unixODBC использует утилиту `ODBCConfig`, iODBC - утилиту `iodbc-config` или `iodbcadm-gtk`, а Windows ODBC использует соответствующий апплет панели управления Windows. Обратитесь к документации вашей ODBC подсистемы, чтобы выяснить точно, как определить источник данных ODBC.
+The required `dsn` (Data Source Name) parameter defines the name of the data source defined in the ODBC subsystem of your operating system. Depending on the type of ODBC subsystem (unixODBC, iODBC, Windows ODBC), the data source name can be set in different ways: unixODBC uses the `ODBCConfig` utility, iODBC uses the `iodbc-config` or `iodbcadm-gtk` utility, and Windows ODBC uses the corresponding Windows Control Panel applet. Consult the documentation for your ODBC subsystem to find out exactly how to define an ODBC data source.
 
-Необязательный параметр `id` - определяет синоним имени базы данных. Используется в том случае, когда необходимо одновременно работать с несколькими базами данных. Если параметр не определен, то считается что данное подключение к БД является текущим по умолчанию.
+The optional `id` parameter defines a synonym for the database name. It is used when it is necessary to work with several databases simultaneously. If the parameter is not defined, this connection to the database is considered the current default one.
 
-Параметр `user` - необязательное имя пользователя (логин) для подключения к этому источнику данных, а параметр `password` - пароль для этого имени пользователя.
+The `user` parameter is the optional user name (login) for connecting to this data source, and the `password` parameter is the password for this user name.
 
-В случае, если подключение к базе данных будет успешно установлено, выполняются все вложенные в `odbc:database` теги; в противном случае генерируется программное исключение.
+If the connection to the database is established successfully, all the tags nested in `odbc:database` execute; otherwise a program exception is raised.
 
-!!! example "работа с двумя базами данных"
-    В данном примере создается подключение к двум базам данных - bank и docflow, после чего из БД bank выбираются все номера и имена пользователей и для каждого во второй БД исполняется хранимая процедура с аргументами, полученными из первой БД.
+!!! example "working with two databases"
+    This example creates connections to two databases — bank and docflow — after which all user numbers and names are selected from the bank database, and for each one a stored procedure is executed in the second database with arguments obtained from the first database.
     Input:
     ```
     <odbc:database dsn="bank" user="sysdba" password="masterkey">
@@ -69,33 +69,33 @@ description: "Этот раздел посвящен модулю расшире
     <p>Task added for user admin.</p>
     ```
 
-## Выполнение запросов к СУБД {#queries}
+## Executing queries against the DBMS {#queries}
 
-Для выполнения запроса к СУБД используется тег `odbc:query`. Он должен быть вложен в тег `odbc:database`:
+To execute a query against the DBMS, the `odbc:query` tag is used. It must be nested in the `odbc:database` tag:
 
 ```
 <odbc:query statement="SQL-запрос" [database="имя"] [parameters="parameter_1,parameter_2,...,parameter_n"]>
 ```
 
-Обязательный параметр тега, `statement`, определяет текст SQL-запроса (предложения), который должен быть выполнен. SQL-запрос может содержать параметры запроса - как именованные, так и нет. Именованные параметры SQL-запроса определяются двоеточием с последующим именем параметра:
+The tag's required `statement` parameter defines the text of the SQL query (statement) to be executed. The SQL query can contain query parameters — both named and unnamed. Named parameters of an SQL query are defined by a colon followed by the parameter name:
 
 ```
 <odbc:query statement="select id from users where user_name = :p_name">
 ```
 
-В этом примере SQL-запрос содержит один параметр с именем `p_name`. Неименованные параметры задаются с помощью вопросительного знака, например:
+In this example the SQL query contains one parameter named `p_name`. Unnamed parameters are specified using a question mark, for example:
 
 ```
 <odbc:query statement="insert into users (user_name, user_group) values (?, ?)">
 ```
 
-Небязательный параметр `database` определяет синоним имени БД, к которой будет произведен запрос. Если параметр не определен, считается, что запрос будет произведен к БД по умолчанию (с неопределенным параметром id).
+The optional `database` parameter defines a synonym for the name of the database against which the query will be made. If the parameter is not defined, the query is considered to be made against the default database (with an undefined id parameter).
 
-Необязательный параметр `parameters` инициализирует неименованные параметры запроса, как будет показано ниже.
+The optional `parameters` parameter initializes the unnamed query parameters, as shown below.
 
-### Инициализация параметров запроса
+### Initializing query parameters
 
-Инициализация именованных параметров при выполнении SQL-запроса производится путем подстановки значений переменных с тем-же именем, определенных в данном контексте:
+Named parameters are initialized when an SQL query executes by substituting the values of variables with the same name, defined in the given context:
 
 ```
 <dbp:var name="p_name" value="Albert Hoffmann">
@@ -105,7 +105,7 @@ description: "Этот раздел посвящен модулю расшире
 </dbp:var>
 ```
 
-Для инициализации неименованных параметров запроса используется опциональный параметр тега - `parameters`, в котором значения неименованных параметров перечисляются через запятую:
+To initialize unnamed query parameters, the tag's optional `parameters` parameter is used, in which the values of the unnamed parameters are listed separated by commas:
 
 ```
 <dbp:var name="p_name" value="Albert Hoffmann">
@@ -116,22 +116,22 @@ description: "Этот раздел посвящен модулю расшире
 </dbp:var>
 ```
 
-Два вышеприведенных примера кода приводят к одному и тому-же результату. Использовать именованные и неименованные параметры запроса в одном SQL-запросе допускается, хотя и не рекомендуется, так как это снижает читаемость кода.
+The two code examples above lead to the same result. Using named and unnamed query parameters in one SQL query is allowed, although not recommended, because it reduces code readability.
 
-В случае, когда значение переменной, которой будет инициализирован параметр запроса, не определено, полагается, что параметр будет инициализирован значением NULL. В случае ошибки инициализации параметров запроса генерируется программное исключение.
+When the value of the variable with which a query parameter will be initialized is not defined, the parameter is assumed to be initialized with the value NULL. In case of an error initializing query parameters, a program exception is raised.
 
-### Выполнение запроса
+### Executing a query
 
-Вслед за инициализацией параметров запроса, запрос к СУБД выполняется. В случае, если при выполнении запроса возникает ошибка, генерируется программное исключение. Если выполнение запроса проходит успешно, то, в зависимости от вида запроса, будут произведены следующие действия:
+Following the initialization of query parameters, the query is executed against the DBMS. If an error occurs while executing the query, a program exception is raised. If the query executes successfully, then, depending on the type of query, the following actions are performed:
 
-- Если запрос не возвращает результатов (например DDL-запросы, запросы вставки, обновления, удаления данных), то в результате выполнения запроса будет создана переменная `rows_affected`, которая будет инициализирована значением количества строк в таблице СУБД, которые были изменены в результате выполнения запроса, после чего будут выполнены все вложенные в `odbc:query` теги.
-- Если запрос возвращает результат в виде переменных, инициализированных каким-либо значением (например, результат выполнения хранимой процедуры), то при выполнении запроса будут созданы переменные с такими-же именами, что и переменные-результаты выполнения запроса, инициализированы значениями этих переменных, после чего будут выполнены все вложенные в `odbc:query` теги.
-- Если запрос возвращает результат в виде набора данных (курсора), то будут созданы переменные с именами, соответствующими именам колонок (столбцов) возвращаемого набора данных, после чего будут выполнены все вложенные в `odbc:query` теги такое число раз, что и количество строк в возвращаемом наборе данных. В каждой итерации значения созданных переменных будут инициализированы значениями соответствующих столбцов из следующей строки возвращаемого набора данных.
+- If the query returns no results (for example DDL queries, insert, update, or delete-data queries), then as a result of executing the query a `rows_affected` variable will be created, which will be initialized with the number of rows in the DBMS table that were changed as a result of executing the query, after which all the tags nested in `odbc:query` will execute.
+- If the query returns a result in the form of variables initialized with some value (for example, the result of executing a stored procedure), then when the query executes, variables with the same names as the query's result variables will be created, initialized with the values of those variables, after which all the tags nested in `odbc:query` will execute.
+- If the query returns a result in the form of a data set (cursor), then variables with names corresponding to the names of the columns of the returned data set will be created, after which all the tags nested in `odbc:query` will execute as many times as there are rows in the returned data set. In each iteration, the values of the created variables will be initialized with the values of the corresponding columns from the next row of the returned data set.
 
-Для демонстрации использования результатов выполнения запроса, приведем три простых примера, демонстрирующие операции изменения данных в СУБД, выполнение хранимой процедуры и выбор данных из таблиц.
+To demonstrate using the results of query execution, let us give three simple examples demonstrating the operations of changing data in the DBMS, executing a stored procedure, and selecting data from tables.
 
-!!! example "изменение данных"
-    Данный пример (для PostgreSQL) предполагает наличие в базе данных bank таблицы users с полями active (boolean) - признаком активности учетной записи и last_logon (timestamp) - датой и временем последнего входа. Данный код блокирует все учетные записи с датой последнего входа более 90 дней.
+!!! example "changing data"
+    This example (for PostgreSQL) assumes that the bank database contains a users table with the fields active (boolean) — the account-active flag — and last_logon (timestamp) — the date and time of the last logon. This code blocks all accounts whose last logon date is more than 90 days ago.
     Input:
     ```
     <odbc:database dsn="bank" user="sysdba" password="masterkey">
@@ -146,9 +146,9 @@ description: "Этот раздел посвящен модулю расшире
     <p>10 account(s) are disabled.</p>
     ```
 
-!!! example "выполнение хранимой процедуры"
-    Данный пример (для PostgreSQL) предполагает наличие в базе данных bank таблицы users с полями user_name и password (varchar) - именем пользователя и паролем соответственно. Кроме того, предполагается, что в БД присутствует хранимая процедура со следующей сигнатурой:
-    Данный код проверяет правильность ввода имени пользователя и пароля; предполагается что переменные user_name и user_password определены.
+!!! example "executing a stored procedure"
+    This example (for PostgreSQL) assumes that the bank database contains a users table with the fields user_name and password (varchar) — the user name and password, respectively. In addition, it is assumed that the database contains a stored procedure with the following signature:
+    This code checks the correctness of the entered user name and password; it is assumed that the variables user_name and user_password are defined.
     Input:
     ```
     <odbc:database dsn="bank" user="sysdba" password="masterkey">
@@ -165,9 +165,9 @@ description: "Этот раздел посвящен модулю расшире
     <p>You are logged in as vasya_pupkin.</p>
     ```
 
-!!! example "выполнение выборки данных из таблицы"
-    Данный пример (для PostgreSQL) предполагает наличие в базе данных bank таблицы users со структурой, аналогичной предыдущим примерам.
-    Данный код выводит перечень активных пользователей в виде HTML-таблицы.
+!!! example "executing a data selection from a table"
+    This example (for PostgreSQL) assumes that the bank database contains a users table with a structure similar to the previous examples.
+    This code outputs a list of active users as an HTML table.
     Input:
     ```
     <odbc:database dsn="bank" user="sysdba" password="masterkey">
@@ -208,24 +208,24 @@ description: "Этот раздел посвящен модулю расшире
     </table>
     ```
 
-## Транзакции {#transaction}
+## Transactions {#transaction}
 
-Для того, чтобы объединить несколько последовательных запросов к базе данных в неделимую (атомарную) операцию, образуя одну транзакцию, используется тег `odbc:transaction`:
+To combine several consecutive queries to the database into an indivisible (atomic) operation, forming one transaction, the `odbc:transaction` tag is used:
 
 ```
 <odbc:transaction [database="имя"]>
 ```
 
-Небязательный параметр `database` определяет синоним имени БД, в которой будет инициализирована транзакция. Если параметр не определен, считается, что транзакция будет начата в БД по умолчанию (с неопределенным параметром id).
+The optional `database` parameter defines a synonym for the name of the database in which the transaction will be initialized. If the parameter is not defined, the transaction is considered to be started in the default database (with an undefined id parameter).
 
-При выполнении все вложенные в тег `odbc:transaction` теги `odbc:query` (с той-же БД, что и в начатой транзакции) будут выполняться в контексте одной транзакции.
+During execution, all the `odbc:query` tags nested in the `odbc:transaction` tag (with the same database as in the started transaction) will execute in the context of one transaction.
 
-Если в случае выполнения какого-либо вложенного тега будет возбуждено программное исключение, которое не будет перехвачено обработчиком исключения, при выходе из тега `odbc:transaction` будет вызван откат транзакции. При этом все изменения, произведенные в базе данных, будут отменены.
+If, when some nested tag executes, a program exception is raised that is not caught by an exception handler, a transaction rollback will be invoked when exiting the `odbc:transaction` tag. All changes made to the database will then be cancelled.
 
-В случае, если в результате выполнения вложенных тегов исключительной ситуации не возникло, или она была перехвачена, при выходе из тега `odbc:transaction` транзакция будет подтверждена.
+If, as a result of executing the nested tags, no exceptional situation arose, or it was caught, the transaction will be committed when exiting the `odbc:transaction` tag.
 
-!!! example "Изменение банковского счета"
-    При финансовых операциях в банке происходит списание суммы с одного счета и зачисление этой суммы на другой счет. Требуется, чтобы в случае ошибки списания суммы не произошло зачисления на другой счет, и наоборот.
+!!! example "Changing a bank account"
+    In financial operations at a bank, a sum is debited from one account and credited to another account. It is required that, in case of a debit error, the sum is not credited to the other account, and vice versa.
     Input:
     ```
     <odbc:database dsn="bank" user="sysdba" password="masterkey">
@@ -262,16 +262,16 @@ description: "Этот раздел посвящен модулю расшире
     2;30
     ```
 
-## Советы и рекомендации {#tips}
+## Tips and recommendations {#tips}
 
-- Используйте среду исполнения dbPager Server или модули web-сервера Apache или IIS, если это возможно, для выполнения программ, в которых операции над базой данных происходят достаточно часто. В этих средах инициализируется пул открытых соединений с базой данных. Так как подключение к базе данных - достаточно ресурсоемкая операция, использование пула открытых подключений значительным образом ускоряет процесс подключения к БД. Однако открытые подключения к БД занимают некоторые ресурсы сервера (в том числе и по допустимому числу ограниченных лицензий на подключения), поэтому параметры пула можно настраивать для получения оптимальной производительности.
-- Используйте параметризованные запросы при необходимости выполнить одну и ту же SQL-команду с различными параметрами несколько раз. Подготовка к выполнению запроса - достаточно длительно выполняющаяся операция, но последние подготовленные к выполнению запросы кешируются, поэтому последовательные запросы, отличающиеся лишь параметрами, но не текстом запроса в параметре statement, выполняются быстрее.
-- Используйте динамически изменяемый текст SQL-запроса только тогда, когда это действительно необходимо, в остальных случаях используйте параметры запроса - см. [SQL-инъекции](http://en.wikipedia.org/wiki/SQL_injection).
+- Use the dbPager Server runtime environment or the Apache or IIS web-server modules, if possible, to execute programs in which database operations occur fairly often. In these environments a pool of open database connections is initialized. Since connecting to a database is a fairly resource-intensive operation, using a pool of open connections significantly speeds up the process of connecting to the database. However, open database connections consume some server resources (including the permitted number of limited connection licenses), so the pool parameters can be tuned to obtain optimal performance.
+- Use parameterized queries when you need to execute the same SQL command with different parameters several times. Preparing a query for execution is a fairly time-consuming operation, but the most recently prepared queries are cached, so consecutive queries that differ only in parameters, but not in the query text in the statement parameter, execute faster.
+- Use dynamically changing SQL query text only when it is truly necessary; in other cases use query parameters — see [SQL injection](http://en.wikipedia.org/wiki/SQL_injection).
 
-## Ссылки {#references}
+## References {#references}
 
-[Домашняя страница iODBC](http://www.iodbc.org/)
+[iODBC home page](http://www.iodbc.org/)
 
-[Домашняя страница unixODBC](http://www.unixodbc.org/)
+[unixODBC home page](http://www.unixodbc.org/)
 
 [Microsoft Open Database Connectivity (ODBC)](http://msdn.microsoft.com/en-us/library/ms710252.aspx)

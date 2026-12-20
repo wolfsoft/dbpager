@@ -1,71 +1,71 @@
 ---
-title: "Обзор языка"
-description: "Эта глава посвящена обзору языка программирования dbPager: причины возникновения, особенности по сравнению с другими языками программирования, а также рассмотрению структуры программы на языке dbPager на примере простейшей программы."
+title: "Language overview"
+description: "This chapter covers an overview of the dbPager programming language: the reasons for its creation, its features compared with other programming languages, and the structure of a dbPager program illustrated by the simplest possible program."
 ---
 
-> Эта глава посвящена обзору языка программирования dbPager: причины возникновения, особенности по сравнению с другими языками программирования, а также рассмотрению структуры программы на языке dbPager на примере простейшей программы.
+> This chapter covers an overview of the dbPager programming language: the reasons for its creation, its features compared with other programming languages, and the structure of a dbPager program illustrated by the simplest possible program.
 
-## Предпосылки появления языка dbPager {#header}
+## Why the dbPager language was created {#header}
 
-Язык dbPager появился в результате необходимости в сжатые сроки решать задачи по динамической генерации HTML-страниц для интерактивных web-сайтов. Для выполнения этих задач требовался инструмент быстрой разработки типовых шаблонов сайтов, доступный для освоения даже web-дизайнером, знающим языки разметки, но не знакомым с языками программирования. Такая простота позволила бы эффективно разделить труд web-дизайнера и программиста над одним проектом. Кроме того, этот инструмент должен был обладать возможностями расширения предоставляемого им функционала программистом в случае необходимости.
+The dbPager language appeared as a result of the need to solve, within tight deadlines, tasks of dynamically generating HTML pages for interactive web sites. These tasks required a rapid-development tool for typical site templates that could be mastered even by a web designer who knows markup languages but not programming languages. Such simplicity would make it possible to divide the work of the web designer and the programmer effectively on a single project. In addition, this tool had to have the ability to be extended by the programmer when necessary.
 
-Для выполнения поставленных условий рассматривались типичные общепринятые варианты решения такого рода задач. Все имеющиеся многочисленные средства можно было разделить на категории по принципу, используемом в них для генерации динамических страниц:
+To meet these requirements, the common, widely accepted ways of solving such tasks were considered. All the numerous available tools could be divided into categories by the principle they use to generate dynamic pages:
 
-- Статичиские HTML-страницы содержат вставки программного кода, генерирующего динамическую часть страницы. Примерами подобного подхода являются такие языки, как PHP и ASP.
-- Программный код с помощью операций вывода полностью динамически генерирует содержимое HTML-страницы. Ярким примером этого подхода являются языки Perl и Python.
-- СУБД содержит всю необходимую для генерации web-страницы логику, основанную на собственных средствах (например, хранимых процедурах). Web-сервер с поддержкой трансляции HTTP-запросов к СУБД представляет результаты её выполнения в виде динамически сформированных данных в XML формате, которые подвергаются последующей трансформации с помощью XSL-преобразований в HTML-страницу. Примером подобного подхода может служить интеграция MS SQL Server и Microsoft IIS.
+- Static HTML pages contain inserts of program code that generate the dynamic part of the page. Examples of this approach are such languages as PHP and ASP.
+- Program code fully dynamically generates the content of the HTML page using output operations. A striking example of this approach is the Perl and Python languages.
+- The DBMS contains all the logic necessary to generate the web page, based on its own facilities (for example, stored procedures). A web server that supports translating HTTP requests to the DBMS presents the results of its execution as dynamically generated data in XML format, which then undergoes transformation into an HTML page using XSL transformations. An example of this approach is the integration of MS SQL Server and Microsoft IIS.
 
-Предлагаемые способы решения поставленных задач имеют свои преимущества и недостатки. Первый подход не позволяет разделить работу программиста и web-дизайнера, вынуждая web-дизайнера изучать программирование. Второй подход также не позволяет web-дизайнеру и программисту разделить свои обязанности и вынуждает программиста заниматься web-дизайном. Третий подход предполагает привлечение еще и программиста СУБД, слабо расширяем и довольно функционально ограничен. Как следствие, существует большой сегмент решений конкретных прикладных задач ([web application framework](http://en.wikipedia.org/wiki/Web_application_framework)), которые, тем не менее, не обладают необходимой универсальностью и зачастую сложны в освоении.
+The proposed ways of solving these tasks have their advantages and disadvantages. The first approach does not allow separating the work of the programmer and the web designer, forcing the web designer to learn programming. The second approach also does not allow the web designer and programmer to divide their responsibilities and forces the programmer to do web design. The third approach also involves engaging a DBMS programmer, is poorly extensible, and is fairly functionally limited. As a result, there is a large segment of solutions to specific application tasks ([web application framework](http://en.wikipedia.org/wiki/Web_application_framework)) that, however, lack the necessary universality and are often difficult to master.
 
-Технология [XSL-трансформации](http://ru.wikipedia.org/wiki/XSLT) по большей части лишена этих недостатков, позволяя отделить информацию от её представления. Путем предварительного согласования XML-формата передачи данных между программистом и web-дизайнером производится паралельная работа над web-дизайном в виде файлов трансформации XSL и программным ядром системы, генерирующим XML-представление данных. Проблема была в том, что подобного универсального ядра не существовало, поэтому и появился сервер приложений dbPager Server и язык, описывающий логику работы приложения, выполняющегося в его среде. Язык претерпел множество изменений и в настоящее время является полноценным языком программирования для решения широкого круга задач по эффективной динамической генерации XML, JSON или HTML кода, сочетая простоту и широкие возможности.
+The [XSL transformation](http://ru.wikipedia.org/wiki/XSLT) technology is mostly free of these drawbacks, allowing information to be separated from its representation. By pre-agreeing the XML data-transfer format between the programmer and the web designer, work proceeds in parallel on the web design in the form of XSL transformation files and on the system's program core, which generates the XML representation of the data. The problem was that no such universal core existed, which is why the dbPager Server application server and the language describing the logic of the application running in its environment appeared. The language has undergone many changes and is currently a full-fledged programming language for solving a wide range of tasks of efficient dynamic generation of XML, JSON, or HTML code, combining simplicity with broad capabilities.
 
-## Особенности языка {#features}
+## Language features {#features}
 
-Язык dbPager является мультипарадигменным языком программирования, в котором можно сочетать как императивный стиль программирования, так и декларативный и функциональный стили. Синтаксис языка основан на [XML](http://www.w3.org/TR/1998/REC-xml-19980210) и несколько напоминает синтаксис языков [XSL](http://www.w3.org/TR/xsl) и [JSTL](http://ru.wikipedia.org/wiki/JSTL), но не более того. Как и в этих языках, программа на языке dbPager представляет собой конформный XML-документ, корректность которого можно проверить с помощью широко используемых средств проверки соответствия XML-документа его схеме ещё до выполнения программы.
+The dbPager language is a multiparadigm programming language in which both the imperative style of programming and the declarative and functional styles can be combined. The language syntax is based on [XML](http://www.w3.org/TR/1998/REC-xml-19980210) and somewhat resembles the syntax of the [XSL](http://www.w3.org/TR/xsl) and [JSTL](http://ru.wikipedia.org/wiki/JSTL) languages, but nothing more. As in these languages, a dbPager program is a conforming XML document whose correctness can be checked using widely used tools for verifying that an XML document conforms to its schema, even before the program runs.
 
-Основной синтаксический элемент программы на языке dbPager — `тег`. Понятие тега идентично понятию элемента в языке XML. По своей функциональности он соответствует функциям в других языках программирования. Как и функция, тег принимает в качестве параметров аргументы, соответствующие атрибутам в языке XML. Кроме того, тег может содержать вложенные теги и текст. Тег — это единица исполнения программы; в зависимости от его назначения, выполнение тега приводит к соответствующим результатам.
+The basic syntactic element of a dbPager program is the `тег` (tag). The concept of a tag is identical to the concept of an element in XML. In terms of functionality it corresponds to functions in other programming languages. Like a function, a tag takes as parameters arguments corresponding to attributes in XML. In addition, a tag can contain nested tags and text. A tag is the unit of program execution; depending on its purpose, executing a tag leads to the corresponding results.
 
 ![language-tag.png](../assets/language-tag.png)
 
-(1 — имя тега; 2,3 — параметры; 4 — конец тега; 5 — содержимое тега)
+(1 — tag name; 2, 3 — parameters; 4 — end of tag; 5 — tag content)
 
-Программа на языке dbPager представляет собой иерархическую структуру, состоящую из тегов, вложенных друг в друга. Визуально программа может быть представлена как дерево:
+A dbPager program is a hierarchical structure consisting of tags nested inside one another. Visually, a program can be represented as a tree:
 
 ![program-diagram.png](../assets/program-diagram.png)
 
-### Выполнение программы
+### Program execution
 
-Выполнение программы происходит следующим образом. Теги исполняются последовательно, один за другим. При выполнении тега сначала выполняются все вложенные в него теги и только после этого происходит выполнение следующего тега. На рисунке цифрами обозначен порядок его выполнения.
+The program executes as follows. Tags are executed sequentially, one after another. When a tag executes, first all the tags nested in it execute, and only then does the next tag execute. In the figure, the numbers indicate its execution order.
 
-Каждый тег, помимо собственных параметров, имеет поток входа и поток выхода данных. Тег может содержать вложенный текст, который поступает во входной поток данных. Кроме этого, тег может сам генерировать какие-либо данные. В результате выполнения тега эти данные после обработки передаются в выходной поток тега. Каждый выходной поток данных тега является входным потоком данных родительского тега, таким образом тег может также манипулировать результатами выполнения вложенных в него тегов. Результатом работы программы вцелом является содержимое выходного потока корневого тега.
+Each tag, in addition to its own parameters, has an input stream and an output data stream. A tag can contain nested text, which enters the input data stream. In addition, a tag can itself generate some data. As a result of the tag's execution, this data, after processing, is passed to the tag's output stream. Each tag's output data stream is the input data stream of the parent tag, so a tag can also manipulate the results of the execution of the tags nested in it. The result of the program as a whole is the content of the root tag's output stream.
 
-В примере программы, представленной выше, два тега (3 и 4) содержат вложенный текст (`z = {$z}`); прочие теги вложенного текста не содержат. В процессе выполнения последовательно выполняются теги 1, 2, 3 и 4. Тег (3) помещает в свой выходной поток строку `z = 6`, а тег (4) — строку `z = 9`. Эти строки поступают во входной поток данных их родительского тега (2), который, в свою очередь, помещает полученную строку `z = 6z = 9` в свой выходной поток. Далее строка поступает по входной поток тега (1). Этот тег является корневым, и в результате эта строка становится результатом выполнения программы.
+In the program example shown above, two tags (3 and 4) contain nested text (`z = {$z}`); the other tags contain no nested text. During execution, tags 1, 2, 3, and 4 execute in sequence. Tag (3) places the string `z = 6` in its output stream, and tag (4) places the string `z = 9`. These strings enter the input data stream of their parent tag (2), which in turn places the received string `z = 6z = 9` in its output stream. Next the string enters the input stream of tag (1). This tag is the root, and as a result this string becomes the result of the program's execution.
 
-### Пространства имен
+### Namespaces
 
-Для того, чтобы соотнести теги с функцией, которую они выполняют и избежать проблемы совпадения имен тегов (коллизий) используется механизм [пространства имен XML](http://www.w3.org/TR/REC-xml-names). Теги ядра системы, а также теги внешних модулей регистрируются в соответствующих пространствах имен, характеризуемыми уникальными адресами [URI](http://www.ietf.org/rfc/rfc2396.txt):
+To associate tags with the function they perform and to avoid the problem of tag-name collisions, the [XML namespace](http://www.w3.org/TR/REC-xml-names) mechanism is used. The system core tags, as well as the tags of external modules, are registered in the corresponding namespaces, characterized by unique [URI](http://www.ietf.org/rfc/rfc2396.txt) addresses:
 
-| Модуль | URI | Описание |
+| Module | URI | Description |
 |---|---|---|
-| ядро | http://dbpager.org.ru/schemas/dbp/3.0 | Теги системы dbPager Server |
-| ядро | http://dbpager.org.ru/schemas/dbp/3.0/custom | Теги, определяемые пользователем |
-| dbp_bdb | http://dbpager.org.ru/schemas/dbp/3.0/bdb | Теги поддержки хранилища данных Berkeley DB |
-| dbp_odbc | http://dbpager.org.ru/schemas/dbp/3.0/odbc | Теги для работы с базами данных через интерфейс ODBC |
+| core | http://dbpager.org.ru/schemas/dbp/3.0 | dbPager Server system tags |
+| core | http://dbpager.org.ru/schemas/dbp/3.0/custom | User-defined tags |
+| dbp_bdb | http://dbpager.org.ru/schemas/dbp/3.0/bdb | Berkeley DB data store support tags |
+| dbp_odbc | http://dbpager.org.ru/schemas/dbp/3.0/odbc | Tags for working with databases via the ODBC interface |
 
-Прочие внешние модули могут использовать другие URI — обратитесь к документации к ним.
+Other external modules may use different URIs — consult their documentation.
 
-Теги, не относящиеся ни к одному из зарегистрированных пространств имён, обрабатываются особым образом — как обычный текст, но в общем для всех тегов порядке исполнения.
+Tags that do not belong to any of the registered namespaces are processed in a special way — as ordinary text, but within the general execution order common to all tags.
 
-В примере программы, приведённой выше, показано, как однозначно определить пространство имён для тегов программы: строка `xmlns:dbp="http://dbpager.org.ru/schemas/dbp/3.0"` назначает пространству имен `http://dbpager.org.ru/schemas/dbp/3.0` имя-псевдоним `dbp`. Таким образом, тег `dbp:var` однозначно определён как функция ядра системы. В результате использования различных пространств имён одновременно могут существовать теги с одинаковым именем, но несущие разные функции.
+The program example given above shows how to unambiguously define a namespace for the program's tags: the string `xmlns:dbp="http://dbpager.org.ru/schemas/dbp/3.0"` assigns the alias name `dbp` to the namespace `http://dbpager.org.ru/schemas/dbp/3.0`. Thus, the tag `dbp:var` is unambiguously defined as a system core function. As a result of using different namespaces, tags with the same name but carrying different functions can exist simultaneously.
 
 !!! tip "Tip"
-    Удобно определить все используемые пространства имен сразу в корневом теге module — это повысит читаемость текста программы.
+    It is convenient to define all the namespaces used at once in the root module tag — this improves the readability of the program text.
 
-### Комментарии
+### Comments
 
-Программа на языке dbPager может содержать комментарии. Комментарии — блоки текста, которые несут информационное значение для разработчика и никак не интерпретируются. Кроме чисто справочной функции по коду программы, комментариями удобно использоваться при отладке программы, для временного исключения какого-либо блока кода.
+A dbPager program can contain comments. Comments are blocks of text that carry informational value for the developer and are not interpreted in any way. Besides their purely reference function for the program code, comments are convenient to use when debugging the program, to temporarily exclude some block of code.
 
-Комментарий начинается с последовательности символов `<!--` и заканчивается последовательностью символов `-->`. Вложенные комментарии не допускаются:
+A comment begins with the character sequence `<!--` and ends with the character sequence `-->`. Nested comments are not allowed:
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -85,9 +85,9 @@ description: "Эта глава посвящена обзору языка пр�
 </dbp:module>
 ```
 
-## Программа на языке dbPager {#byexample}
+## A dbPager program {#byexample}
 
-Рассмотрим пример простой программы, генерирующей слова песни "[99 бутылок пива на стене](http://99-bottles-of-beer.net)":
+Let us consider an example of a simple program that generates the lyrics of the song "[99 bottles of beer on the wall](http://99-bottles-of-beer.net)":
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -118,13 +118,13 @@ description: "Эта глава посвящена обзору языка пр�
 </dbp:module>
 ```
 
-Текст программы состоит, как минимум, из заголовка:
+The program text consists, at a minimum, of a header:
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
 ```
 
-В заголовке можно задать кодировку символов, использующихся в тексте программы (параметр `encoding`). За заголовком обязательно должен следовать один корневой тег — `module`, который содержит прочие теги и/или текст, составляющий код программы. В корневом теге удобно определить все пространства имён, которые будут использоваться в программе:
+In the header you can set the character encoding used in the program text (the `encoding` parameter). After the header, exactly one root tag — `module` — must follow, which contains the other tags and/or text that make up the program code. It is convenient to define in the root tag all the namespaces that will be used in the program:
 
 ```
 <dbp:module
@@ -135,28 +135,28 @@ description: "Эта глава посвящена обзору языка пр�
 </dbp:module>
 ```
 
-В данном случае мы определяем имена `dbp` и `usr` для простраств имён тегов ядра и пользовательских тегов соответственно.
+In this case we define the names `dbp` and `usr` for the namespaces of the core tags and user tags, respectively.
 
-Тег `dbp:tag` при выполнении программы просто объявляет пользовательскую функцию с именем `sing` в пространстве имён `http://dbpager.org.ru/schemas/dbp/3.0/custom`, вложенные в него теги при этом не выполняются. Следующий за ним тег, `dbp:var`, инициализирует переменную с именем `crlf` значением перевода строки (CRLF).
+The `dbp:tag` tag, when the program runs, simply declares a user function named `sing` in the `http://dbpager.org.ru/schemas/dbp/3.0/custom` namespace; the tags nested in it are not executed. The tag that follows it, `dbp:var`, initializes the variable named `crlf` with the value of a line break (CRLF).
 
-После того, как переменная инициализирована, происходит выполнение функции пользователя `usr:sing`, объявленной ранее. Перед выполнением этой функции инициализируется её параметр `number` значением `99`. При выполнении функции `usr:sing` выполняются все теги, вложенные в тег `dbp:tag name="user"`. Рассмотрим, что при этом происходит.
+Once the variable is initialized, the user function `usr:sing`, declared earlier, executes. Before this function executes, its parameter `number` is initialized with the value `99`. When the `usr:sing` function executes, all the tags nested in the `dbp:tag name="user"` tag execute. Let us consider what happens.
 
-В первую очередь, в выходной поток выводится текст:
+First, the following text is written to the output stream:
 
 ```
 99 bottles of beer on the wall, 99 bottles of beer.
 Take one down, pass it around, 98 bottles of beer on the wall.
 ```
 
-При выводе текста происходит подстановка значения параметра функции и заданные вычисления.
+When the text is output, the value of the function parameter is substituted and the specified computations are performed.
 
-Далее, посредством тега `dbp:switch` происходит сравнение значение параметра, уменьшенного на единицу, с нулём. В случае, если это так, (`dbp:case match="1"`), происходит вывод фразы:
+Next, by means of the `dbp:switch` tag, the value of the parameter decreased by one is compared with zero. If this is so (`dbp:case match="1"`), the following phrase is output:
 
 ```
 Go to the store and buy some more,
 99 bottles of beer on the wall.
 ```
 
-В противном случае (`dbp:case match="0"`), происходит рекурсивный вызов функции `usr:sing` с уменьшенным на единицу значением параметра `number`.
+Otherwise (`dbp:case match="0"`), the `usr:sing` function is called recursively with the value of the `number` parameter decreased by one.
 
-Таким образом реализуется циклическое выполнение функции `usr:sing`, при этом 99 раз происходит вывод текста песни о пиве и при вызове функции в сотый раз выводится финальный куплет песни и выполнение программы прекращается.
+Thus the looped execution of the `usr:sing` function is implemented; the song text about beer is output 99 times, and on the hundredth call of the function the final verse of the song is output and program execution stops.

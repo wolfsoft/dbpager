@@ -39,6 +39,7 @@ mod_logger_file::~mod_logger_file() {
 }
 
 void mod_logger_file::log(log_level::log_level level, const std::string &message) {
+	std::lock_guard<std::mutex> lock(mtx);
 	out << message << endl << flush;
 }
 

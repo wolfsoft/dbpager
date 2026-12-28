@@ -25,6 +25,7 @@
 #include <string>
 #include <ostream>
 #include <fstream>
+#include <mutex>
 
 #include <dcl/exception.h>
 #include <dcl/logger.h>
@@ -44,6 +45,7 @@ public:
 	virtual void log(dbp::log_level::log_level level, const std::string &message);
 private:
 	std::ofstream out;
+	std::mutex mtx;
 };
 
 }

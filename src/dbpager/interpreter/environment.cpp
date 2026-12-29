@@ -232,6 +232,8 @@ void http_environment::init_custom_params() {
 		case http_method::get:
 		case http_method::del:
 			break;
+		case http_method::query:
+		case http_method::patch:
 		case http_method::put:
 		case http_method::post: {
 			// parse content type

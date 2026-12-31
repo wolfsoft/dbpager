@@ -1,0 +1,44 @@
+/* dbPager docs — ReadTheDocs theme customizations.
+ *
+ * The built-in readthedocs theme caps the content column at 800px
+ * (.wy-nav-content { max-width: 800px; margin: auto }), which is too narrow
+ * for comfortable reading of the documentation. These overrides widen the
+ * content area while preserving the classic ReadTheDocs look (left sidebar,
+ * typography, admonition styling).
+ */
+
+/* Widen the main content column. The sidebar (.wy-nav-side) is 300px and
+ * .wy-nav-content-wrap is offset by margin-left:300px, so the content area
+ * is the viewport minus 300px. We let it use most of that space instead of
+ * being capped at 800px and centered. */
+.wy-nav-content {
+    max-width: 68rem;   /* ~1088px — comfortably wide, still readable line length */
+    margin: auto;
+}
+
+/* On very wide screens, allow the content to breathe a little more. */
+@media screen and (min-width: 1400px) {
+    .wy-nav-content {
+        max-width: 76rem;
+    }
+}
+
+/* Slightly reduce the generous side padding on narrow viewports so the
+ * column doesn't feel cramped on smaller laptops. */
+@media screen and (max-width: 900px) {
+    .wy-nav-content {
+        padding: 1.618em 1.5em;
+    }
+}
+
+/* Keep code blocks from overflowing the widened column. */
+.rst-content div[class^="highlight"],
+.rst-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Tables should use the full widened width. */
+.rst-content table {
+    width: 100%;
+}
